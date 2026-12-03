@@ -27,7 +27,7 @@ for c in "${CANDIDATES[@]}"; do
     if has_pkgs "$c"; then PY="$c"; echo "找到已裝好套件的 Python：$c"; break; fi
 done
 
-# 第二輪：沒有現成的就挑任何可用的，讓 start_training.py 去安裝套件
+# 第二輪：沒有現成的就挑任何可用的，讓 20.start_training.py 去安裝套件
 if [ -z "$PY" ]; then
     for c in "${CANDIDATES[@]}"; do
         if "$c" -c "import sys; sys.exit(0 if sys.version_info >= (3,9) else 1)" 2>/dev/null; then
@@ -49,4 +49,4 @@ fi
 
 echo "版本：$("$PY" --version 2>&1)"
 echo ""
-"$PY" start_training.py
+"$PY" 20.start_training.py

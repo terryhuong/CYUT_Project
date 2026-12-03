@@ -213,7 +213,7 @@ def to_model_input(seq, use_velocity=False):
     """raw 特徵 → 模型輸入。訓練與推理共用這個入口。
 
     use_velocity=False：(T, 126)，舊模型；True：(T, 252) = 座標 + 速度（2026-11 起的模型）。
-    2026-11-26 對照實驗（全資料、與 train_model.py 同切分、30 輪）：加速度 73.8% → 75.8%。
+    2026-11-26 對照實驗（全資料、與 21.train_model.py 同切分、30 輪）：加速度 73.8% → 75.8%。
     """
     x = normalize_sequence(seq)
     if use_velocity:

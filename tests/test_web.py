@@ -8,7 +8,9 @@ import warnings
 
 
 warnings.filterwarnings("ignore", category=DeprecationWarning)
-import web  # noqa: E402
+from tests.entrypoints import load_entrypoint  # noqa: E402
+
+web = load_entrypoint("web", "31.web.py")
 from fastapi.testclient import TestClient  # noqa: E402
 
 

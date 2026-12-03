@@ -1,6 +1,6 @@
 """攝影機端手語辨識：載入 LSTM 模型、即時推理、穩定確認。
 
-架構與 train_model.py 一致（model.pkl 的 arch：lstm 或 convlstm；可能是多個模型的集成），
+架構與 21.train_model.py 一致（model.pkl 的 arch：lstm 或 convlstm；可能是多個模型的集成），
 特徵抽取與尺度正規化共用 src/features，確保訓練/推理一致。
 特徵只有雙手 126 維（臉部特徵已於 2026-10 整個拿掉）。
 舊模型（2026-10 以前訓練）輸入是 162 維：後 36 維是補零的臉部，載入時照舊補零，
@@ -62,7 +62,7 @@ try:
     # 臉部／位置特徵已拿掉：用它們訓練出來的模型（use_face / use_loc 為 True）沒法再餵資料
     if _payload.get("use_face") or _payload.get("use_loc") or _in_dim < FEAT_DIM:
         print(f"[警告] 這個模型用了臉部／位置特徵（輸入 {_in_dim} 維），目前已不支援，"
-              f"請重新執行 train_model.py 再啟動。")
+              f"請重新執行 21.train_model.py 再啟動。")
     else:
         _nets = []
         for st in _payload.get("model_states") or [_payload["model_state"]]:
@@ -78,7 +78,7 @@ try:
               f"  手部濾波：{'啟用' if _clean_tracks else '停用'}"
               f"  詞彙：{_classes}")
 except FileNotFoundError:
-    print(f"[警告] 找不到 {MODEL_PATH}，請先執行 train_model.py")
+    print(f"[警告] 找不到 {MODEL_PATH}，請先執行 21.train_model.py")
 
 
 def is_ready() -> bool:
@@ -114,10 +114,10 @@ class SignRecognizer:
                  no_hand_clear=10, motion_thresh=MOTION_THRESH):
         # motion_thresh 0.003：小幅度手勢（謝謝、什麼）中位動作僅 ~0.004，
         # 0.005 會擋掉過半正常樣本；垃圾靜止樣本多在 0.0016 以下，0.003 仍擋得住
-        # 參數與 collect_data.py 共用（src/features.py），確保收集/推理偵測行為一致
+        # 參數與 04.collect_data.py 共用（src/features.py），確保收集/推理偵測行為一致
         self.hands = mp_hands.Hands(**MP_HANDS_KWARGS)
         self.seq_len         = _seq_len
-        # 信心門檻：沒指定就用模型校準過的值（見 train_model.py），不同詞彙量的模型信心高低差很多
+        # 信心門檻：沒指定就用模型校準過的值（見 21.train_model.py），不同詞彙量的模型信心高低差很多
         self.conf_thresh     = conf_thresh if conf_thresh is not None else (_conf_thr or DEFAULT_CONF)
         self.confirm_frames  = confirm_frames
         self.cooldown_frames = cooldown_frames

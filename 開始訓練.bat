@@ -20,7 +20,7 @@ for %%C in ("py -3" "python" "python3") do (
     )
 )
 
-REM 第二輪：沒有現成的就挑任何可用的，讓 start_training.py 去安裝套件
+REM 第二輪：沒有現成的就挑任何可用的，讓 20.start_training.py 去安裝套件
 for %%C in ("py -3" "python" "python3") do (
     if not defined PY (
         %%~C --version >nul 2>&1 && (
@@ -44,7 +44,7 @@ if not defined PY (
 echo 版本：
 %PY% --version
 echo.
-%PY% start_training.py
+%PY% 20.start_training.py
 
 if errorlevel 1 pause
 endlocal

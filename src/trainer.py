@@ -1,9 +1,11 @@
 """共用訓練工具：資料載入、Dataset、交叉驗證、評估。
 
-train_model.py 用這裡的函式做 session-aware 交叉驗證與最終訓練。
+21.train_model.py 用這裡的函式做 session-aware 交叉驗證與最終訓練。
 模型以 factory（無參數、回傳已在 DEVICE 上的 nn.Module）傳入。
 """
 import re
+import math
+import time
 from pathlib import Path
 from collections import Counter
 
@@ -11,12 +13,14 @@ import numpy as np
 import torch
 import torch.nn as nn
 from torch.utils.data import Dataset, DataLoader
-from sklearn.model_selection import StratifiedGroupKFold
+from sklearn.model_selection import StratifiedGroupKFold, LeaveOneGroupOut
 from sklearn.preprocessing import LabelEncoder
 from sklearn.metrics import classification_report, confusion_matrix
 
 from src.vocab import get_all_labels
 from src.model import build_model
+from src.contrastive import supervised_contrastive_loss
+from src.dataset import sample_files
 from src.features import (augment_sequence, hands_only, to_model_input,
                           clean_hand_tracks, hand_motion, class_motion_thresholds,
                           VALID_DIMS)
@@ -57,7 +61,7 @@ _SESSION_RE = re.compile(r"^(\d{8}_\d{6})_")
 LEGACY_BLOCK = 10
 
 
-def load_dataset(min_samples=0, clean_tracks=None):
+def load_dataset(min_samples=0, clean_tracks=None, group_by="session"):
     """讀取 dynamic_dataset，回傳 (X_raw, y, groups, classes)；X_raw 為 (N, 30, 126) 雙手 raw 特徵。
 
     groups：同詞同次錄製為一組（避免相鄰雙胞胎跨訓練/測試）；
@@ -65,13 +69,15 @@ def load_dataset(min_samples=0, clean_tracks=None):
     min_samples：>0 時，樣本數不足的詞會被跳過（用於只比資料齊全的詞）。
     clean_tracks：None 用模組預設 CLEAN_TRACKS；True 會去幽靈手、補掉幀。
     """
+    if group_by not in ("session", "folder"):
+        raise ValueError("group_by 必須為 session 或 folder")
     if clean_tracks is None:
         clean_tracks = CLEAN_TRACKS
     X, y_raw, groups, missing = [], [], [], []
     n_tagged = 0
     for label in get_all_labels():
         folder = Path(DATA_DIR) / label
-        files  = sorted(folder.glob("*.npy")) if folder.exists() else []
+        files  = sample_files(folder) if folder.exists() else []
         if not files:
             missing.append(label)
             continue
@@ -80,19 +86,28 @@ def load_dataset(min_samples=0, clean_tracks=None):
             # 接受 126 / 162 / 170 維（新舊格式）；舊資料多的臉部、位置欄位丟掉，只留雙手
             if seq.ndim != 2 or seq.shape[0] != SEQ_LEN or seq.shape[1] not in VALID_DIMS:
                 continue
+            if not np.isfinite(seq).all():
+                raise ValueError(f"素材含 NaN 或無限值，請先修正：{f}")
             seq = hands_only(seq)
             X.append(clean_hand_tracks(seq) if clean_tracks else seq)
             y_raw.append(label)
             m = _SESSION_RE.match(f.stem)
             if m:
-                groups.append(f"{label}#{m.group(1)}")
                 n_tagged += 1
+            if group_by == "folder":
+                relative = f.relative_to(folder)
+                if len(relative.parts) != 2 or relative.parts[0] not in ("A", "B", "C"):
+                    raise ValueError(f"跨組驗證需要素材放在 詞/A、B、C 中：{f}")
+                groups.append(relative.parts[0])
+            elif m:
+                groups.append(f"{label}#{m.group(1)}")
             else:
                 try:
                     blk = int(f.stem) // LEGACY_BLOCK
                     groups.append(f"{label}#legacy{blk}")
                 except ValueError:
-                    groups.append(f"legacy#{f}")   # 檔名非連號，保守起見各自成組
+                    # 分類前後使用相同識別，避免 corrected_* 搬移後改變切分。
+                    groups.append(f"legacy#{Path(DATA_DIR) / label / f.name}")
 
     if missing:
         # 詞彙表有 200 個詞，未收集的通常很多；只印摘要避免洗版
@@ -113,7 +128,7 @@ def load_dataset(min_samples=0, clean_tracks=None):
         groups = [groups[i] for i in idx]
 
     if not X:
-        raise SystemExit("[錯誤] 沒有資料，請先執行 collect_data.py")
+        raise SystemExit("[錯誤] 沒有資料，請先執行 04.collect_data.py")
 
     X = np.array(X, dtype=np.float32)
     le = LabelEncoder()
@@ -134,7 +149,7 @@ def motion_thresholds(classes):
     motions = {}
     for c in classes:
         ms = []
-        for f in (Path(DATA_DIR) / c).glob("*.npy"):
+        for f in sample_files(Path(DATA_DIR) / c):
             a = np.load(f)
             if a.ndim == 2 and a.shape[0] == SEQ_LEN and a.shape[1] in VALID_DIMS:
                 ms.append(hand_motion(a))
@@ -145,22 +160,28 @@ def motion_thresholds(classes):
 # ── Dataset ───────────────────────────────────
 class GestureDataset(Dataset):
     """X 保持 raw；訓練時即時增強，所有資料餵模型前才做尺度正規化。"""
-    def __init__(self, X, y, augment=False, seed=0, use_velocity=False):
+    def __init__(self, X, y, augment=False, seed=0, use_velocity=False, views=1):
+        if views not in (1, 2) or (views > 1 and not augment):
+            raise ValueError("views 只能為 1 或 2，雙視圖只用於訓練增強")
         self.X = X
         self.y = y
         self.augment = augment
         self.use_velocity = use_velocity
         self.rng = np.random.default_rng(seed)
+        self.views = views
 
     def __len__(self):
         return len(self.X)
 
     def __getitem__(self, i):
-        seq = self.X[i]
-        if self.augment:
-            seq = augment_sequence(seq, self.rng)
-        seq = to_model_input(seq, self.use_velocity)
-        return (torch.tensor(seq, dtype=torch.float32),
+        seqs = []
+        for _ in range(self.views):
+            seq = self.X[i]
+            if self.augment:
+                seq = augment_sequence(seq, self.rng)
+            seqs.append(to_model_input(seq, self.use_velocity))
+        value = seqs[0] if self.views == 1 else np.stack(seqs)
+        return (torch.tensor(value, dtype=torch.float32),
                 torch.tensor(self.y[i], dtype=torch.long))
 
 
@@ -172,22 +193,58 @@ def _class_weights(y_tr, n_class):
 
 
 def run_epochs(model, train_loader, val_loader, y_tr, n_class,
-               epochs=EPOCHS, log_prefix=""):
+               epochs=EPOCHS, log_prefix="", contrastive_weight=0.0,
+               contrastive_temperature=0.1):
     """訓練 epochs 次；有 val 回傳最佳權重，否則回傳最後權重。"""
-    optimizer = torch.optim.Adam(model.parameters(), lr=LR, weight_decay=1e-4)
+    if not math.isfinite(contrastive_weight) or contrastive_weight < 0:
+        raise ValueError("對比損失權重必須為有限非負數")
+    if not math.isfinite(contrastive_temperature) or contrastive_temperature <= 0:
+        raise ValueError("對比溫度必須為有限正數")
+    if contrastive_weight and train_loader.dataset.views != 2:
+        raise ValueError("監督式對比學習需要 --train-views 2")
+    projector = None
+    if contrastive_weight:
+        # 訓練專用投影頭，不放入辨識模型；不改變後續 DataLoader/Dropout 的 RNG 起點。
+        with torch.random.fork_rng(devices=[]):
+            projector = nn.Sequential(nn.Linear(model.embedding_dim, 128), nn.ReLU(),
+                                      nn.Linear(128, 128)).to(DEVICE)
+    parameters = list(model.parameters())
+    if projector is not None:
+        parameters += list(projector.parameters())
+    optimizer = torch.optim.Adam(parameters, lr=LR, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs)
     criterion = nn.CrossEntropyLoss(weight=_class_weights(y_tr, n_class),
                                     label_smoothing=LABEL_SMOOTH)
-    best_acc, best_state = 0.0, None
+    best_acc, best_state = -1.0, None
+    print(f"  {log_prefix}開始訓練：裝置={DEVICE}，每輪 {len(train_loader)} 批", flush=True)
 
     for epoch in range(1, epochs + 1):
+        started = time.perf_counter()
         model.train()
+        if projector is not None:
+            projector.train()
+        ce_total = con_total = steps = 0
         for xb, yb in train_loader:
             xb, yb = xb.to(DEVICE), yb.to(DEVICE)
+            views = xb.shape[1] if xb.ndim == 4 else 1
+            if views > 1:
+                xb = xb.flatten(0, 1)
+            labels = yb.repeat_interleave(views)
             optimizer.zero_grad()
-            loss = criterion(model(xb), yb)
+            if projector is None:
+                ce = criterion(model(xb), labels)
+                con = ce.new_zeros(())
+            else:
+                logits, features = model.forward_with_features(xb)
+                ce = criterion(logits, labels)
+                projected = projector(features).reshape(len(yb), views, -1)
+                con = supervised_contrastive_loss(projected, yb, contrastive_temperature)
+            loss = ce + contrastive_weight * con
             loss.backward()
             optimizer.step()
+            ce_total += ce.item()
+            con_total += con.item()
+            steps += 1
         scheduler.step()
 
         if val_loader is not None:
@@ -195,8 +252,12 @@ def run_epochs(model, train_loader, val_loader, y_tr, n_class,
             if acc > best_acc:
                 best_acc = acc
                 best_state = {k: v.cpu().clone() for k, v in model.state_dict().items()}
-            if epoch % 20 == 0 or epoch == epochs:
-                print(f"  {log_prefix}epoch {epoch:3d}/{epochs}  val={acc:.1%}  best={best_acc:.1%}")
+            print(f"  {log_prefix}epoch {epoch:3d}/{epochs}  val={acc:.1%}  best={best_acc:.1%}"
+                  f"  耗時 {time.perf_counter()-started:.1f}s", flush=True)
+        else:
+            print(f"  {log_prefix}epoch {epoch:3d}/{epochs}  CE={ce_total / steps:.4f}"
+                  + (f"  SupCon={con_total / steps:.4f}" if projector is not None else "")
+                  + f"  耗時 {time.perf_counter()-started:.1f}s", flush=True)
 
     if val_loader is None:
         best_state = {k: v.cpu().clone() for k, v in model.state_dict().items()}
@@ -248,50 +309,94 @@ def calibrate_conf_thresh(proba, y_true, target=CONF_TARGET_PRECISION, floor=CON
     return thr, float(m.mean()), float(ok[m].mean()) if m.any() else 0.0
 
 
+def validation_splits(X, y, groups, n_folds=5, cv_mode="session"):
+    """Build and validate the complete split plan before training."""
+    if cv_mode == "session":
+        if len(set(groups)) < n_folds:
+            raise ValueError(f"切分組數 {len(set(groups))} 少於 folds={n_folds}")
+        splitter = StratifiedGroupKFold(n_splits=n_folds, shuffle=True, random_state=42)
+    elif cv_mode == "folder":
+        if set(groups) != {"A", "B", "C"}:
+            raise ValueError("跨組驗證需要 A、B、C 三組皆有可用資料")
+        splitter = LeaveOneGroupOut()
+    else:
+        raise ValueError("cv_mode 必須為 session 或 folder")
+    splits = list(splitter.split(X, y, groups))
+    for tr, va in splits:
+        if not len(tr) or not len(va) or set(groups[tr]) & set(groups[va]):
+            raise ValueError("交叉驗證切分為空或分組有重疊")
+        if cv_mode == "folder" and set(y[va]) - set(y[tr]):
+            raise ValueError("保留組含有訓練未見的詞，請補齊其他人的詞彙資料")
+    return splits
+
+
 def cross_validate(model_factory, X, y, groups, n_class,
                    n_folds=N_FOLDS, epochs=EPOCHS, log_prefix="",
-                   return_proba=False, use_velocity=False, seed=0):
+                   return_proba=False, use_velocity=False, seed=0, train_views=1,
+                   contrastive_weight=0.0, contrastive_temperature=0.1,
+                   cv_checkpoint="best", batch_size=BATCH, return_indices=False,
+                   cv_mode="session"):
     """StratifiedGroupKFold 交叉驗證；回傳 (fold_accs, agg_true, agg_pred)，
     return_proba=True 時多回傳每筆驗證資料的預測機率（給信心門檻校準）與所屬折號。
 
     切分固定（random_state=42），seed 只影響權重初始化與增強：集成的每個模型換 seed，
     驗證的仍是同一批資料，機率才能逐筆平均。
     agg_* 依驗證順序排列（各折依序接起來），不是原始資料順序。"""
-    sgkf = StratifiedGroupKFold(n_splits=n_folds, shuffle=True, random_state=42)
+    if cv_checkpoint not in ("best", "last"):
+        raise ValueError("cv_checkpoint 必須為 best 或 last")
+    if cv_mode == "folder" and cv_checkpoint != "last":
+        raise ValueError("跨組驗證請使用 last，避免依保留組挑選訓練輪數")
+    splits = validation_splits(X, y, groups, n_folds, cv_mode)
     fold_accs, agg_true, agg_pred, agg_proba, agg_fold = [], [], [], [], []
+    agg_indices = []
 
-    for k, (tr_idx, va_idx) in enumerate(sgkf.split(X, y, groups), 1):
+    for k, (tr_idx, va_idx) in enumerate(splits, 1):
+        held_out = ','.join(sorted(set(groups[va_idx]))) if cv_mode == 'folder' else '錄製批次'
+        print(f"{log_prefix}[fold {k}/{len(splits)}] 訓練 {len(tr_idx)} 筆，"
+              f"驗證 {len(va_idx)} 筆（{held_out}）", flush=True)
         torch.manual_seed(seed * 100 + k)
         tr = DataLoader(GestureDataset(X[tr_idx], y[tr_idx], augment=True, seed=seed * 100 + k,
-                                       use_velocity=use_velocity),
-                        batch_size=BATCH, shuffle=True)
+                                       use_velocity=use_velocity, views=train_views),
+                        batch_size=batch_size, shuffle=True,
+                        generator=torch.Generator().manual_seed(seed * 100 + k))
         va = DataLoader(GestureDataset(X[va_idx], y[va_idx], augment=False,
                                        use_velocity=use_velocity),
-                        batch_size=BATCH)
+                        batch_size=batch_size)
         model = model_factory()
-        state, acc = run_epochs(model, tr, va, y[tr_idx], n_class,
-                                epochs=epochs, log_prefix=f"{log_prefix}[fold {k}] ")
+        state, _ = run_epochs(model, tr, va if cv_checkpoint == "best" else None,
+                              y[tr_idx], n_class, epochs=epochs,
+                              log_prefix=f"{log_prefix}[fold {k}] ",
+                              contrastive_weight=contrastive_weight,
+                              contrastive_temperature=contrastive_temperature)
         model.load_state_dict(state)
         p, t, pr = predict(model, va, return_proba=True)
+        acc = float(np.mean(np.asarray(p) == np.asarray(t)))
         agg_pred.extend(p); agg_true.extend(t); agg_proba.append(pr)
         agg_fold.extend([k] * len(t))
+        agg_indices.extend(va_idx.tolist())
         fold_accs.append(acc)
-        print(f"{log_prefix}[fold {k}] 最佳驗證準確率：{acc:.1%}")
+        print(f"{log_prefix}[fold {k}] {'最佳輪' if cv_checkpoint == 'best' else '固定末輪'}驗證準確率：{acc:.1%}")
 
     if return_proba:
-        return fold_accs, agg_true, agg_pred, np.concatenate(agg_proba), np.array(agg_fold)
+        result = (fold_accs, agg_true, agg_pred, np.concatenate(agg_proba), np.array(agg_fold))
+        return result + (np.array(agg_indices),) if return_indices else result
     return fold_accs, agg_true, agg_pred
 
 
 def train_full(model_factory, X, y, n_class, epochs=EPOCHS, log_prefix="[final] ",
-               use_velocity=False, seed=0):
+               use_velocity=False, seed=0, train_views=1, contrastive_weight=0.0,
+               contrastive_temperature=0.1, batch_size=BATCH):
     """用全部資料訓練最終模型，回傳 state_dict（cpu）。"""
     torch.manual_seed(seed)
-    loader = DataLoader(GestureDataset(X, y, augment=True, seed=seed, use_velocity=use_velocity),
-                        batch_size=BATCH, shuffle=True)
+    loader = DataLoader(GestureDataset(X, y, augment=True, seed=seed, use_velocity=use_velocity,
+                                      views=train_views),
+                        batch_size=batch_size, shuffle=True,
+                        generator=torch.Generator().manual_seed(seed))
     model = model_factory()
     state, _ = run_epochs(model, loader, None, y, n_class,
-                          epochs=epochs, log_prefix=log_prefix)
+                          epochs=epochs, log_prefix=log_prefix,
+                          contrastive_weight=contrastive_weight,
+                          contrastive_temperature=contrastive_temperature)
     return state
 
 
@@ -332,14 +437,18 @@ def ensemble_member(job):
     factory =lambda: build_model(j["arch"], j["in_dim"], j["n_class"]).to(DEVICE)
     tag = f"[模型 {j['seed'] + 1}] "
     out = {}
+    options = {key: j[key] for key in ("train_views", "contrastive_weight",
+                "contrastive_temperature", "cv_checkpoint", "batch_size", "cv_mode") if key in j}
     if j["do_cv"]:
-        _, t, _, pr, fold = cross_validate(
+        _, t, _, pr, fold, indices = cross_validate(
             factory, j["X"], j["y"], j["groups"], j["n_class"], n_folds=j["folds"],
             epochs=j["epochs"], return_proba=True, use_velocity=j["use_velocity"],
-            seed=j["seed"], log_prefix=tag)
-        out.update(proba=pr, true=np.asarray(t), fold=fold)
+            seed=j["seed"], log_prefix=tag, return_indices=True, **options)
+        out.update(proba=pr, true=np.asarray(t), fold=fold, indices=indices)
+    options.pop("cv_checkpoint", None)
+    options.pop("cv_mode", None)
     out["state"] = train_full(factory, j["X"], j["y"], j["n_class"], epochs=j["epochs"],
                               use_velocity=j["use_velocity"], seed=j["seed"],
-                              log_prefix=f"{tag}[final] ")
+                              log_prefix=f"{tag}[final] ", **options)
     print(f"{tag}完成", flush=True)
     return out

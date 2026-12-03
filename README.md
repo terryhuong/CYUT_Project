@@ -5,6 +5,12 @@
 
 v1.0.0 · 朝陽科技大學 資訊與通訊系 實務專題
 
+Python 入口檔已依用途加上編號，檔名對照與流程見 [Python 檔案編號與執行流程](Python檔案編號與執行流程.md)。編號不是每次都必須依序執行的步驟。
+
+訓練資料現依 `dynamic_dataset/詞/A或B或C/素材.npy` 存放；A/B/C 已由使用者確認為三位組員。
+訓練預設使用三折留一人驗證，原錄製批次五折可用 `--cv-mode session --folds 5` 選取。
+只檢查不訓練：`python -X utf8 21.train_model.py --check-only`。CE／SupCon 指令見 [實驗操作](監督式對比學習實驗操作.md)。
+
 ## 功能
 
 - **即時辨識**：MediaPipe 偵測雙手 21 個關鍵點，卷積＋雙向 LSTM（3 個模型集成）辨識台灣手語詞彙（詞彙表 112 詞，皆已訓練）；
@@ -22,7 +28,7 @@ v1.0.0 · 朝陽科技大學 資訊與通訊系 實務專題
 2. 按「啟動攝影機」，第一次請允許使用攝影機
 3. 一個詞比完稍停一下（畫面出現綠色的「✓ 詞」），整段比完把手放下，就會自動翻譯並朗讀
 
-也可以在終端機執行 `python web.py --open`。重複雙擊不會開出第二個伺服器，會直接打開已經在跑的那一個。
+也可以在終端機執行 `python 31.web.py --open`。重複雙擊不會開出第二個伺服器，會直接打開已經在跑的那一個。
 
 | 按鍵 | 功能 | 按鍵 | 功能 |
 |---|---|---|---|
@@ -39,19 +45,20 @@ v1.0.0 · 朝陽科技大學 資訊與通訊系 實務專題
 
 ```
 CYUT_MDFK/
-├── 翻譯.command              Mac 雙擊直接開翻譯網頁（= python start.py --web）
+├── 翻譯.command              Mac 雙擊直接開翻譯網頁（= python 02.start.py --web）
 ├── 開始.command              組長（Mac）雙擊開啟操作選單：收集＋訓練
-├── start.py                  操作選單：收集 / 訓練 / 測試 / 查看進度 / 資料健檢
-├── setup_env.py              組員收集包的 Windows 環境設定（由收集包的 開始.bat 呼叫）
-├── web.py                    網頁即時翻譯（FastAPI + MJPEG 串流，建議）
+├── 02.start.py                  操作選單：收集 / 訓練 / 測試 / 查看進度 / 資料健檢
+├── 01.setup_env.py              組員收集包的 Windows 環境設定（由收集包的 開始.bat 呼叫）
+├── 31.web.py                    網頁即時翻譯（FastAPI + MJPEG 串流，建議）
 ├── tests/                    自動測試（python -m unittest discover -s tests -t .）
-├── collect_data.py           收集訓練資料
-├── train_model.py            模型訓練（3 個模型平行；交叉驗證報告存到 data/model_report.txt）
-├── test_model.py             實時識別測試
-├── check_dataset.py          資料品質健檢
-├── eval_semantic.py          語義修正準確度評測（調參/保留/盲測集）
-├── make_collect_kit.py       產生給組員（Windows，只收集）的「手語收集包」，內含 開始.bat
-├── merge_data.py             合併組員傳回的資料
+├── 04.collect_data.py           收集訓練資料
+├── 21.train_model.py            模型訓練（3 個模型平行；交叉驗證報告存到 data/model_report.txt）
+├── 22.compare_experiments.py    比較 CE／SupCon 的配對驗證結果
+├── 30.test_model.py             實時識別測試
+├── 10.check_dataset.py          資料品質健檢
+├── 32.eval_semantic.py          語義修正準確度評測（調參/保留/盲測集）
+├── 03.make_collect_kit.py       產生給組員（Windows，只收集）的「手語收集包」，內含 開始.bat
+├── 05.merge_data.py             合併組員傳回的資料
 ├── requirements.txt          Python 依賴（含翻譯網頁）
 ├── requirements-core.txt     收集 / 訓練 / 測試的核心依賴與版本限制
 ├── data/
@@ -82,7 +89,7 @@ CYUT_MDFK/
 ### 數據收集
 
 ```bash
-python collect_data.py
+python 04.collect_data.py
 ```
 
 選定詞彙後，手部穩定出現即自動連續錄製每筆 30 幀序列。按鍵控制：
@@ -94,10 +101,10 @@ python collect_data.py
 ### 合併組員的資料
 
 ```bash
-python merge_data.py 手語資料_小明_20260920.zip        # 收集包「打包資料」產生的 zip
-python merge_data.py ~/Downloads/dynamic_dataset       # 組員直接給的資料夾也可以
-python merge_data.py 資料夾/ 某人.zip                   # 混著給、一次多個都行
-python merge_data.py <來源> --dry-run                   # 只列出會加什麼，不寫入
+python 05.merge_data.py 手語資料_小明_20260920.zip        # 收集包「打包資料」產生的 zip
+python 05.merge_data.py ~/Downloads/dynamic_dataset       # 組員直接給的資料夾也可以
+python 05.merge_data.py 資料夾/ 某人.zip                   # 混著給、一次多個都行
+python 05.merge_data.py <來源> --dry-run                   # 只列出會加什麼，不寫入
 ```
 
 - **同名檔案一律跳過、絕不覆蓋**，所以同一份來源合併兩次也不會出事
@@ -107,12 +114,12 @@ python merge_data.py <來源> --dry-run                   # 只列出會加什�
 > ⚠️ 不要用 Finder／檔案總管直接把資料夾拖過去：跳出「取代」時按下去，
 > 會把整個詞資料夾換掉，原本的資料就沒了。
 
-合併完建議先跑 `python check_dataset.py` 檢查品質，再訓練。
+合併完建議先跑 `python 10.check_dataset.py` 檢查品質，再訓練。
 
 ### 模型訓練
 
 ```bash
-python train_model.py
+python 21.train_model.py
 ```
 
 使用 dynamic_dataset 中的訓練數據訓練模型。訓練參數：
@@ -133,7 +140,7 @@ python train_model.py
 ### 實時測試
 
 ```bash
-python test_model.py
+python 30.test_model.py
 ```
 
 啟動攝影機進行即時識別（OpenCV 視窗）。
@@ -141,8 +148,8 @@ python test_model.py
 ### 網頁即時翻譯
 
 ```bash
-python web.py --open               # 預設 http://127.0.0.1:8000，就緒後自動開瀏覽器
-python web.py --port 9000 --host 0.0.0.0   # 讓同網段的手機/平板也能看
+python 31.web.py --open               # 預設 http://127.0.0.1:8000，就緒後自動開瀏覽器
+python 31.web.py --port 9000 --host 0.0.0.0   # 讓同網段的手機/平板也能看
 ```
 
 1. 按「啟動攝影機」，對著鏡頭比手語，系統即時辨識並累積詞彙（畫面下方顯示辨識進度與前 3 名候選）
@@ -153,14 +160,14 @@ python web.py --port 9000 --host 0.0.0.0   # 讓同網段的手機/平板也能�
 5. 連接埠 8000 被別的程式佔用時會自動換下一個；已經有一個翻譯網頁在跑就直接打開它
 
 **為什麼用 FastAPI + MJPEG**：Streamlit 的執行模型是「整頁重跑」，推即時影像得靠一個不會結束的
-迴圈撐著，按鈕和設定都要跟這個迴圈搶執行權。`web.py` 把職責切開：
+迴圈撐著，按鈕和設定都要跟這個迴圈搶執行權。`31.web.py` 把職責切開：
 
 - 擷取執行緒獨佔攝影機與 MediaPipe（兩者都不是執行緒安全的），負責辨識與 JPEG 編碼
 - `/stream` 以 `multipart/x-mixed-replace` 把**同一份** JPEG 丟給所有連線，不是每個連線各編一次
 - 翻譯／TTS 另開執行緒：本機語言模型很慢，不能卡住影像串流或事件迴圈
 - 其他端點（`/state`、`/translate`、`/clear`、`/settings`）隨時可用，不受影像迴圈影響
 
-> macOS 注意：攝影機授權請求只能在主執行緒發出，`web.py` 啟動時會先在主執行緒開一次攝影機
+> macOS 注意：攝影機授權請求只能在主執行緒發出，`31.web.py` 啟動時會先在主執行緒開一次攝影機
 > 觸發授權視窗。若第一次使用沒跳出視窗又開不起來，到「系統設定 → 隱私權與安全性 → 攝影機」
 > 手動允許終端機。
 
@@ -224,7 +231,7 @@ mkdir -p history
 - 全連接層: 512 -> 64 (ReLU) -> num_classes
 - 集成: 3 個模型（不同種子）的 softmax 機率平均
 
-2026-11-26 對照實驗（全部 112 詞、與 train_model.py 相同的 session-aware 5 折切分，單一模型）：
+2026-11-26 對照實驗（全部 112 詞、與 21.train_model.py 相同的 session-aware 5 折切分，單一模型）：
 
 | 設定 | 交叉驗證準確率 |
 |---|---|
@@ -247,7 +254,7 @@ mkdir -p history
 - **後處理**：OpenCC 轉台灣繁體（小模型偶爾冒出簡體字）；輸出太長或幾乎沒用到原詞時視為離題並擋下
 - **退路**：本機模型失敗 → Gemini（有金鑰時）→ 直接以「、」串接詞彙，網頁不會因翻譯而中斷
 
-**準確度怎麼量**：`python eval_semantic.py`（`--show-fail` 看錯在哪、`--beams 1` 對照貪婪解碼）。
+**準確度怎麼量**：`python 32.eval_semantic.py`（`--show-fail` 看錯在哪、`--beams 1` 對照貪婪解碼）。
 評測集是 100 多句「詞彙序列 → 可接受的說法」，分調參集／保留集／盲測集，改翻譯邏輯時請照檔頭的紀律
 （盲寫新句子、改完只跑一次），否則很容易被自己騙到。2026-10-25 結果（Qwen2.5-1.5B）：
 
@@ -269,7 +276,7 @@ vocabulary.json 定義所有可識別的詞彙，修改后需重新收集數據�
 
 詞彙表共 112 個詞、14 組（`data/vocabulary.json`），著重日常使用、問問題、數字與學校（朝陽科大校園），截至 2026-11 全部 112 個都已有資料並完成訓練。
 「問路」「問問題」這類片語不另設一個詞，而是分別辨識「問＋路」「問＋問題」，再由語義修正組回完整句子（一筆錄製只有 30 幀，約 1 秒，比不完兩個手勢）。
-收集進度可用 `python start.py` →「查看進度」查看。
+收集進度可用 `python 02.start.py` →「查看進度」查看。
 
 ## 依賴包
 
@@ -286,8 +293,8 @@ vocabulary.json 定義所有可識別的詞彙，修改后需重新收集數據�
 | scikit-learn | 數據預處理 |
 | pillow | 圖像操作 |
 | python-dotenv | 環境變量管理 |
-| fastapi | 網頁即時翻譯後端（web.py） |
-| uvicorn | ASGI 伺服器（web.py） |
+| fastapi | 網頁即時翻譯後端（31.web.py） |
+| uvicorn | ASGI 伺服器（31.web.py） |
 
 ## 使用建議
 
@@ -303,7 +310,7 @@ vocabulary.json 定義所有可識別的詞彙，修改后需重新收集數據�
   （session-aware 切分：同一次錄製的樣本不會同時出現在訓練與驗證，等於模擬「換一個人比」，
   數字比「隨機切分」誠實，也因此比早期 25 詞時的數字低，兩者不可直接比較；
   多數詞只有 2～3 組錄製，整組被拿去驗證，逐詞數字起伏很大，整體約 ±3% 屬正常雜訊）
-- 語義修正（Qwen2.5-1.5B）：盲測集 92%（舊流程 71%），評測方式見 `eval_semantic.py`
+- 語義修正（Qwen2.5-1.5B）：盲測集 92%（舊流程 71%），評測方式見 `32.eval_semantic.py`
 - 本機語義修正：單詞即時（規則）；多詞句 Apple M 系列約 1.5～2 秒 / 句（束搜尋 6 個候選，`POLISH_BEAMS=1` 可回到約 0.4 秒但準確度較低）
 
 ## 更新紀錄

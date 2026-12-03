@@ -17,3 +17,6 @@ data/quality_report.txt
 # 網頁的個人設定（web.py 自動產生）、組員傳來還沒合併的資料
 data/web_settings.json
 收集資料/
+
+# 優化實驗產生的模型、OOF 預測與比較報告（正式模型仍為 data/model.pkl）
+data/experiments/
