@@ -1,0 +1,294 @@
+{
+  "classification": "validation mode / dataset version / epochs and seed / method",
+  "files": [
+    {
+      "old": "baseline_loso_e30_sorted_s0.pkl",
+      "new": "loso_3fold/sorted/e30_s0/ce/baseline_loso_e30_sorted_s0.pkl",
+      "sha256": "3cb5464487de33bb62b4498243fd25420c911ac8b8788f6712883ff907f02fc7",
+      "bytes": 3665186
+    },
+    {
+      "old": "baseline_loso_e30_sorted_s0_metrics.json",
+      "new": "loso_3fold/sorted/e30_s0/ce/baseline_loso_e30_sorted_s0_metrics.json",
+      "sha256": "46229920e8ae3194e9e8b0f9217861fcdb736b8db7f352c23c3d183c068a171c",
+      "bytes": 21232
+    },
+    {
+      "old": "baseline_loso_e30_sorted_s0_oof.npz",
+      "new": "loso_3fold/sorted/e30_s0/ce/baseline_loso_e30_sorted_s0_oof.npz",
+      "sha256": "243f6bc45cfb155b5dfef6336feae3180634cc62b1172fc6fa2996956d6b013a",
+      "bytes": 7023949
+    },
+    {
+      "old": "baseline_loso_e30_sorted_s0_report.txt",
+      "new": "loso_3fold/sorted/e30_s0/ce/baseline_loso_e30_sorted_s0_report.txt",
+      "sha256": "cfb90644e8a93af1347cd7c891a677003f4c7e160d7fa68ac4690ba916786f57",
+      "bytes": 8530
+    },
+    {
+      "old": "baseline_loso_e30_sorted_s10.pkl",
+      "new": "loso_3fold/sorted/e30_s10/ce/baseline_loso_e30_sorted_s10.pkl",
+      "sha256": "93639da9b352376dbf2c62e180d8b26cc86edf14a6ac64b32ff796c73e0b5a10",
+      "bytes": 3665186
+    },
+    {
+      "old": "baseline_loso_e30_sorted_s10_metrics.json",
+      "new": "loso_3fold/sorted/e30_s10/ce/baseline_loso_e30_sorted_s10_metrics.json",
+      "sha256": "57b2bafece2ef5351ee93723531ff7d72f341adceec75ae148c46f10aafc8aa2",
+      "bytes": 21147
+    },
+    {
+      "old": "baseline_loso_e30_sorted_s10_oof.npz",
+      "new": "loso_3fold/sorted/e30_s10/ce/baseline_loso_e30_sorted_s10_oof.npz",
+      "sha256": "151d00ca53a9257cc6817a9c7765fdd69b360d5898b8b4a470e5a0074a9c4b4e",
+      "bytes": 7026710
+    },
+    {
+      "old": "baseline_loso_e30_sorted_s10_report.txt",
+      "new": "loso_3fold/sorted/e30_s10/ce/baseline_loso_e30_sorted_s10_report.txt",
+      "sha256": "c79855225a35e8888c0149b2ac30129358c2c0c462660239a15644b86ab2c8b1",
+      "bytes": 8529
+    },
+    {
+      "old": "baseline_loso_e60_s0.pkl",
+      "new": "loso_3fold/original/e60_s0/ce/baseline_loso_e60_s0.pkl",
+      "sha256": "0f06763680099328cbc1a4c41953a4048cf425420ea83600f0f077225cffc97e",
+      "bytes": 3665186
+    },
+    {
+      "old": "baseline_loso_e60_s0_metrics.json",
+      "new": "loso_3fold/original/e60_s0/ce/baseline_loso_e60_s0_metrics.json",
+      "sha256": "d4cfc1f722bc96177606c98abfbb95b0262cc4190737154e9d0e196710fb7bc4",
+      "bytes": 21172
+    },
+    {
+      "old": "baseline_loso_e60_s0_oof.npz",
+      "new": "loso_3fold/original/e60_s0/ce/baseline_loso_e60_s0_oof.npz",
+      "sha256": "6a8ee630f41e7aea10a85e3c864ba6a9d6b4e3f277a906362a1894d2b45f3120",
+      "bytes": 7001521
+    },
+    {
+      "old": "baseline_loso_e60_s0_report.txt",
+      "new": "loso_3fold/original/e60_s0/ce/baseline_loso_e60_s0_report.txt",
+      "sha256": "b3d3a47b0c8ecaef8da43de5c988f966a4e751a988df4c024d35d83ac4d6bc05",
+      "bytes": 8530
+    },
+    {
+      "old": "baseline_loso_s0.pkl",
+      "new": "loso_3fold/original/e30_s0/ce/baseline_loso_s0.pkl",
+      "sha256": "2aacb1a4a4a5d88c9e24d7b0d5a29874af8c7c0026d01da8e7f74d81272e4839",
+      "bytes": 3665186
+    },
+    {
+      "old": "baseline_loso_s0_metrics.json",
+      "new": "loso_3fold/original/e30_s0/ce/baseline_loso_s0_metrics.json",
+      "sha256": "66b8ba56a8f2dc10824ab04d4fc4abd4ccd8972e726389f2a1d9252c6d9ba411",
+      "bytes": 21151
+    },
+    {
+      "old": "baseline_loso_s0_oof.npz",
+      "new": "loso_3fold/original/e30_s0/ce/baseline_loso_s0_oof.npz",
+      "sha256": "a27445a760fa53bba00ecfaf0668791838c1f0780c5777726365d92ba23c1b1e",
+      "bytes": 7026164
+    },
+    {
+      "old": "baseline_loso_s0_report.txt",
+      "new": "loso_3fold/original/e30_s0/ce/baseline_loso_s0_report.txt",
+      "sha256": "d5a31c84845adb5205503e66b2cb19b76b137de3279baed5cbcd00e5c97fc226",
+      "bytes": 8530
+    },
+    {
+      "old": "baseline_session_f5_e30_s10.pkl",
+      "new": "session_5fold/e30_s10/ce/baseline_session_f5_e30_s10.pkl",
+      "sha256": "422ca0e75a24505fadb1d9eed0295beb5908091e12f875b67322345a1c2cd788",
+      "bytes": 3665009
+    },
+    {
+      "old": "baseline_session_f5_e30_s10_metrics.json",
+      "new": "session_5fold/e30_s10/ce/baseline_session_f5_e30_s10_metrics.json",
+      "sha256": "6845ebaf8e22338a3c5e43e7e505611511a46f676f1e520de98e919fb34cd9a1",
+      "bytes": 21105
+    },
+    {
+      "old": "baseline_session_f5_e30_s10_oof.npz",
+      "new": "session_5fold/e30_s10/ce/baseline_session_f5_e30_s10_oof.npz",
+      "sha256": "7f3f96e7deeed2a99ddebb839afdd7ad4b6a0554d5e3d5ea74b1f949ca297c37",
+      "bytes": 7026126
+    },
+    {
+      "old": "baseline_session_f5_e30_s10_report.txt",
+      "new": "session_5fold/e30_s10/ce/baseline_session_f5_e30_s10_report.txt",
+      "sha256": "ec875c5ca6a24db4e06e26526faa6e546724451aa3e2400250f0ad791a62cdbb",
+      "bytes": 8494
+    },
+    {
+      "old": "comparison_loso_e30_sorted_s0.md",
+      "new": "loso_3fold/sorted/e30_s0/comparison/comparison_loso_e30_sorted_s0.md",
+      "sha256": "96b65219a1c0dc3a12c20624ef9788235e08e97c16983901232b7f5115d95ad0",
+      "bytes": 2264
+    },
+    {
+      "old": "comparison_loso_e30_sorted_s0_per_class.csv",
+      "new": "loso_3fold/sorted/e30_s0/comparison/comparison_loso_e30_sorted_s0_per_class.csv",
+      "sha256": "40e1e826a1e74bd61b48480b3433b756f9aa94f185bc235e5310b586b25950c6",
+      "bytes": 9931
+    },
+    {
+      "old": "comparison_loso_e30_sorted_s10.md",
+      "new": "loso_3fold/sorted/e30_s10/comparison/comparison_loso_e30_sorted_s10.md",
+      "sha256": "54e0bf5c53411116fa0192ea9a6cf7b6205d474fdb8448dcbbbcac14541d89f2",
+      "bytes": 2269
+    },
+    {
+      "old": "comparison_loso_e30_sorted_s10_per_class.csv",
+      "new": "loso_3fold/sorted/e30_s10/comparison/comparison_loso_e30_sorted_s10_per_class.csv",
+      "sha256": "f67afa10b647ba0426e72256b82330de87b2d45ef101a0b9635b7faee541112b",
+      "bytes": 9968
+    },
+    {
+      "old": "comparison_loso_e60_s0.md",
+      "new": "loso_3fold/original/e60_s0/comparison/comparison_loso_e60_s0.md",
+      "sha256": "01e344960de2e6a447311794eb3cd6272aac646ff3209032a940abf36bf2f8ae",
+      "bytes": 2269
+    },
+    {
+      "old": "comparison_loso_e60_s0_per_class.csv",
+      "new": "loso_3fold/original/e60_s0/comparison/comparison_loso_e60_s0_per_class.csv",
+      "sha256": "926016ea016551df12e931884ba95eb2f20f2334de37b70256c8b535ccbf3aca",
+      "bytes": 9853
+    },
+    {
+      "old": "comparison_session_f5_e30_s10.md",
+      "new": "session_5fold/e30_s10/comparison/comparison_session_f5_e30_s10.md",
+      "sha256": "0d3feeb22ce5a64b16203ccc0ef1f7b0f60c6c1ab5a2a294326fc04b6d7f2749",
+      "bytes": 2227
+    },
+    {
+      "old": "comparison_session_f5_e30_s10_per_class.csv",
+      "new": "session_5fold/e30_s10/comparison/comparison_session_f5_e30_s10_per_class.csv",
+      "sha256": "113f048fb5c112979df257ddf793d28ef01a2a422193d982f22e9d19d9f89850",
+      "bytes": 9910
+    },
+    {
+      "old": "supcon_loso_e30_sorted_s0.pkl",
+      "new": "loso_3fold/sorted/e30_s0/supcon/supcon_loso_e30_sorted_s0.pkl",
+      "sha256": "30cff132c1de515c34f634c9bcb2f04e100d6d5f630369fa09f01c76854e5778",
+      "bytes": 3665186
+    },
+    {
+      "old": "supcon_loso_e30_sorted_s0_metrics.json",
+      "new": "loso_3fold/sorted/e30_s0/supcon/supcon_loso_e30_sorted_s0_metrics.json",
+      "sha256": "3c096fc847ecc6bacb7aa5830812e7745ebf94203fa61278b612005199b77b89",
+      "bytes": 21247
+    },
+    {
+      "old": "supcon_loso_e30_sorted_s0_oof.npz",
+      "new": "loso_3fold/sorted/e30_s0/supcon/supcon_loso_e30_sorted_s0_oof.npz",
+      "sha256": "284b7050431a67d13fffb94764d1470da058ea85513263b1a49b6f378fd4de68",
+      "bytes": 7027695
+    },
+    {
+      "old": "supcon_loso_e30_sorted_s0_report.txt",
+      "new": "loso_3fold/sorted/e30_s0/supcon/supcon_loso_e30_sorted_s0_report.txt",
+      "sha256": "c589c2e6262066afab133976efcab911965bda5280c7bf783b291709574cb7cd",
+      "bytes": 8532
+    },
+    {
+      "old": "supcon_loso_e30_sorted_s10.pkl",
+      "new": "loso_3fold/sorted/e30_s10/supcon/supcon_loso_e30_sorted_s10.pkl",
+      "sha256": "181618c370f10b0972ef7a91fe8860993cf7a19e8527512480ee51384e01c595",
+      "bytes": 3665186
+    },
+    {
+      "old": "supcon_loso_e30_sorted_s10_metrics.json",
+      "new": "loso_3fold/sorted/e30_s10/supcon/supcon_loso_e30_sorted_s10_metrics.json",
+      "sha256": "3916a82d04bcc246fe4de6dde45ea7f5af718c37dae3103be9242f06fec2d33c",
+      "bytes": 21155
+    },
+    {
+      "old": "supcon_loso_e30_sorted_s10_oof.npz",
+      "new": "loso_3fold/sorted/e30_s10/supcon/supcon_loso_e30_sorted_s10_oof.npz",
+      "sha256": "a42d0309016ec3cf72ab059b2c01602bca13b4368880e6ce40d67b364e774785",
+      "bytes": 7026701
+    },
+    {
+      "old": "supcon_loso_e30_sorted_s10_report.txt",
+      "new": "loso_3fold/sorted/e30_s10/supcon/supcon_loso_e30_sorted_s10_report.txt",
+      "sha256": "553cd4cd4fa5a5608a36fa45009281fab484d62511fb3b3d39d241b575d6a800",
+      "bytes": 8546
+    },
+    {
+      "old": "supcon_loso_e60_s0.pkl",
+      "new": "loso_3fold/original/e60_s0/supcon/supcon_loso_e60_s0.pkl",
+      "sha256": "e4fae6c6475b2834ab2a6e6160766f8a975e2a8fb39828e754dbf6eaeb33940e",
+      "bytes": 3665186
+    },
+    {
+      "old": "supcon_loso_e60_s0_metrics.json",
+      "new": "loso_3fold/original/e60_s0/supcon/supcon_loso_e60_s0_metrics.json",
+      "sha256": "2f50781575c94121c4d4e9db22dcf343be85500d6c49a76fe50aee007ecab1ae",
+      "bytes": 21131
+    },
+    {
+      "old": "supcon_loso_e60_s0_oof.npz",
+      "new": "loso_3fold/original/e60_s0/supcon/supcon_loso_e60_s0_oof.npz",
+      "sha256": "bc3df54ad2481cbf2a75037fef7df810c22efcb91f8e43e83f5a0365465994fb",
+      "bytes": 6998406
+    },
+    {
+      "old": "supcon_loso_e60_s0_report.txt",
+      "new": "loso_3fold/original/e60_s0/supcon/supcon_loso_e60_s0_report.txt",
+      "sha256": "4c1a0e97f2cb152eede9b8429694be836a8eb531d7f107493c2c4fc65d23ef2b",
+      "bytes": 8534
+    },
+    {
+      "old": "supcon_loso_s0.pkl",
+      "new": "loso_3fold/original/e30_s0/supcon/supcon_loso_s0.pkl",
+      "sha256": "743457dff5bee81479027a2cc1532da13f34b7ee1e3e941b6ba7c21a26cc61a7",
+      "bytes": 3665186
+    },
+    {
+      "old": "supcon_loso_s0_metrics.json",
+      "new": "loso_3fold/original/e30_s0/supcon/supcon_loso_s0_metrics.json",
+      "sha256": "42da1e1a6c92608575fdf59dbb0fe2b0ea066f94f004b7544bd86752ba624925",
+      "bytes": 21212
+    },
+    {
+      "old": "supcon_loso_s0_oof.npz",
+      "new": "loso_3fold/original/e30_s0/supcon/supcon_loso_s0_oof.npz",
+      "sha256": "bb82235b962c5195c13bb0664e2762848dc1b66f31d38f89a371809d70c9ac14",
+      "bytes": 7023376
+    },
+    {
+      "old": "supcon_loso_s0_report.txt",
+      "new": "loso_3fold/original/e30_s0/supcon/supcon_loso_s0_report.txt",
+      "sha256": "c53e1b0b504b185769f9e51093687a77629db4fdc85e0751c811610186a33797",
+      "bytes": 8547
+    },
+    {
+      "old": "supcon_session_f5_e30_s10.pkl",
+      "new": "session_5fold/e30_s10/supcon/supcon_session_f5_e30_s10.pkl",
+      "sha256": "756382961ed70410123daea6bfcf7adbe605e171313c8a5988e905bbc3bd200a",
+      "bytes": 3665009
+    },
+    {
+      "old": "supcon_session_f5_e30_s10_metrics.json",
+      "new": "session_5fold/e30_s10/supcon/supcon_session_f5_e30_s10_metrics.json",
+      "sha256": "b499284aaad8093e9e483513e34cc79ea31bfe9153dadcddc8d6e9a789709d99",
+      "bytes": 21112
+    },
+    {
+      "old": "supcon_session_f5_e30_s10_oof.npz",
+      "new": "session_5fold/e30_s10/supcon/supcon_session_f5_e30_s10_oof.npz",
+      "sha256": "0bc9048a36b54e21a019d5023dfcdea31f076dd4f1836a846b32ed7b5416bce3",
+      "bytes": 7021560
+    },
+    {
+      "old": "supcon_session_f5_e30_s10_report.txt",
+      "new": "session_5fold/e30_s10/supcon/supcon_session_f5_e30_s10_report.txt",
+      "sha256": "66f1ca8d932394208760e862e6cb0105029f802f8822260155be74b11137f4dd",
+      "bytes": 8499
+    }
+  ],
+  "completed": true
+}

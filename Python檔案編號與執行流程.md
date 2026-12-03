@@ -65,15 +65,15 @@ python 21.train_model.py
 維持同樣資料、程式、種子、5 折切分、訓練輪數、模型數與兩個增強視圖，依序執行：
 
 ```powershell
-python -X utf8 21.train_model.py --epochs 30 --ensemble 1 --train-views 2 --cv-checkpoint last --contrastive-weight 0 --out data/experiments/baseline_s0.pkl
+python -X utf8 21.train_model.py --epochs 30 --ensemble 1 --train-views 2 --cv-checkpoint last --contrastive-weight 0 --out data/experiments/loso_3fold/sorted/e30_s0/ce/baseline_loso_e30_sorted_s0.pkl
 ```
 
 ```powershell
-python -X utf8 21.train_model.py --epochs 30 --ensemble 1 --train-views 2 --cv-checkpoint last --contrastive-weight 0.1 --out data/experiments/supcon_s0.pkl
+python -X utf8 21.train_model.py --epochs 30 --ensemble 1 --train-views 2 --cv-checkpoint last --contrastive-weight 0.1 --out data/experiments/loso_3fold/sorted/e30_s0/supcon/supcon_loso_e30_sorted_s0.pkl
 ```
 
 ```powershell
-python -X utf8 22.compare_experiments.py data/experiments/baseline_s0_metrics.json data/experiments/supcon_s0_metrics.json --out data/experiments/comparison_s0.md
+python -X utf8 22.compare_experiments.py data/experiments/loso_3fold/sorted/e30_s0/ce/baseline_loso_e30_sorted_s0_metrics.json data/experiments/loso_3fold/sorted/e30_s0/supcon/supcon_loso_e30_sorted_s0_metrics.json --out data/experiments/loso_3fold/sorted/e30_s0/comparison/comparison_loso_e30_sorted_s0.md
 ```
 
 完整說明見 [監督式對比學習實驗操作](監督式對比學習實驗操作.md)。程式改名會改變實驗的程式指紋；若已有舊版程式產生的結果，請兩組都使用本版程式重跑，避免將改名前後的實驗混用。

@@ -18,5 +18,9 @@ data/quality_report.txt
 data/web_settings.json
 收集資料/
 
-# 優化實驗產生的模型、OOF 預測與比較報告（正式模型仍為 data/model.pkl）
-data/experiments/
+# 已分類實驗納入版本控制；尚未分類的新輸出預設忽略。
+data/experiments/*
+!data/experiments/README.md
+!data/experiments/index.json
+!data/experiments/loso_3fold/
+!data/experiments/session_5fold/
