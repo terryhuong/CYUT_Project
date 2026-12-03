@@ -43,7 +43,8 @@ class WebApiTests(unittest.TestCase):
         r = self.client.get("/")
         self.assertEqual(r.status_code, 200)
         self.assertIn(web.APP_NAME, r.text)
-        for ph in ("<!--APP-->", "<!--VER-->", "<!--ORG-->"):
+        self.assertIn(web.MODEL_LABEL, r.text)
+        for ph in ("<!--APP-->", "<!--VER-->", "<!--ORG-->", "<!--MODEL-->"):
             self.assertNotIn(ph, r.text)
 
     def test_state(self):

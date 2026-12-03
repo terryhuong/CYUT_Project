@@ -9,6 +9,8 @@ Python 入口檔已依用途加上編號，檔名對照與流程見 [Python 檔�
 
 訓練資料現依 `dynamic_dataset/詞/A或B或C/素材.npy` 存放；A/B/C 已由使用者確認為三位組員。
 訓練預設使用三折留一人驗證，原錄製批次五折可用 `--cv-mode session --folds 5` 選取。
+翻譯網頁與攝影機測試固定載入隨附的 `data/supcon_loso_e30_sorted_s10.pkl`：SupCon、三折留一人驗證、30 輪、seed 10；模型以三位組員全部素材重訓後供推論使用。
+直接執行 `python -X utf8 31.web.py --open` 即可，不需再複製模型到 `data/model.pkl`。指定模型設定在 `src/runtime_model.py`；訓練輸出 `data/model.pkl` 不會自動切換網頁模型。
 只檢查不訓練：`python -X utf8 21.train_model.py --check-only`。CE／SupCon 指令見 [實驗操作](監督式對比學習實驗操作.md)。
 
 ## 功能

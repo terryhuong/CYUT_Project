@@ -46,6 +46,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, Response, StreamingRes
 from pydantic import BaseModel
 
 from src import camera
+from src.runtime_model import MODEL_FILENAME, MODEL_LABEL
 from src import translate
 from src.font_utils import get_font, put_text
 from src import tts
@@ -247,7 +248,7 @@ class Hub:
 
 def _model_sig():
     """模型的識別：詞數 + 校準過的信心門檻。重訓後會變，存檔的信心門檻就不再沿用。"""
-    return f"{len(camera.get_classes())}:{camera.default_conf():.4f}"
+    return f"{MODEL_FILENAME}:{len(camera.get_classes())}:{camera.default_conf():.4f}"
 
 
 HUB = Hub()
@@ -577,12 +578,13 @@ async def get_vocab():
 @app.get("/", response_class=HTMLResponse)
 async def index():
     warn = "" if camera.is_ready() else (
-        '<div class="banner">找不到辨識模型（<code>data/model.pkl</code>），畫面可以開，但不會辨識。'
-        '請先在選單選「2 訓練模型」，或執行 <code>python 21.train_model.py</code>。</div>')
+        f'<div class="banner">找不到指定模型（<code>data/{MODEL_FILENAME}</code>），畫面可以開，但不會辨識。'
+        '請還原專案隨附的模型檔。</div>')
     return (PAGE.replace("<!--WARN-->", warn)
                 .replace("<!--APP-->", APP_NAME)
                 .replace("<!--VER-->", VERSION)
-                .replace("<!--ORG-->", ORG))
+                .replace("<!--ORG-->", ORG)
+                .replace("<!--MODEL-->", MODEL_LABEL))
 
 
 PAGE = r"""<!DOCTYPE html>
@@ -766,7 +768,7 @@ PAGE = r"""<!DOCTYPE html>
 <header class="top">
   <div class="brand">
     <div class="logo">手</div>
-    <div><h1><!--APP--></h1><p>台灣手語</p></div>
+    <div><h1><!--APP--></h1><p>台灣手語 · <!--MODEL--></p></div>
   </div>
 </header>
 <!--WARN-->

@@ -17,6 +17,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 from src.dataset import sample_files
+from src.runtime_model import MODEL_PATH
 
 ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
@@ -295,8 +296,8 @@ def do_train():
 def do_test():
     if not ensure_packages(PKG_COLLECT + PKG_TRAIN, "測試辨識"):
         return
-    if not (ROOT / "data" / "model.pkl").exists():
-        print("\n❌ 找不到 data/model.pkl，請先選 2 訓練模型。")
+    if not MODEL_PATH.exists():
+        print(f"\n❌ 找不到指定模型 {MODEL_PATH}，請還原專案隨附模型。")
         return
     title("即將開啟攝影機測試辨識")
     print("比出手勢，畫面上會顯示辨識結果。按 Q 離開。")
@@ -312,8 +313,8 @@ def do_web(port=8000, confirm=True):
     """
     if not ensure_packages(PKG_COLLECT + PKG_TRAIN + PKG_WEB, "翻譯網頁"):
         return
-    if not (ROOT / "data" / "model.pkl").exists():
-        print("\n❌ 找不到 data/model.pkl，請先選 2 訓練模型。")
+    if not MODEL_PATH.exists():
+        print(f"\n❌ 找不到指定模型 {MODEL_PATH}，請還原專案隨附模型。")
         return
     url = f"http://127.0.0.1:{port}"
     title("即將開啟翻譯網頁")

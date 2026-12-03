@@ -34,7 +34,7 @@ COPY = [
     "01.setup_env.py",                      # Windows 自動建環境
     "02.start.py",                          # 選單（偵測到沒有 21.train_model.py → 純收集模式）
     "04.collect_data.py",
-    "src/features.py", "src/vocab.py", "src/video.py", "src/font_utils.py", "src/dataset.py",
+    "src/features.py", "src/vocab.py", "src/video.py", "src/font_utils.py", "src/dataset.py", "src/runtime_model.py",
     "data/vocabulary.json", "data/hints.json",
 ]
 # 放在收集包最外層、給組員看的參考檔（程式不會讀）：主專案路徑 → 收集包裡的檔名

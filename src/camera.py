@@ -20,6 +20,7 @@ from src.features import (extract_two_hands, to_model_input, FEAT_DIM,
                           clean_hand_tracks, hand_motion, MOTION_THRESH,
                           MP_HANDS_KWARGS)
 from src.model import build_model
+from src.runtime_model import MODEL_PATH, MODEL_LABEL
 
 mp_hands = mp.solutions.hands
 mp_draw  = mp.solutions.drawing_utils
@@ -35,8 +36,6 @@ else:
 
 # ── 載入模型 ──────────────────────────────────
 # 用本檔位置找模型，不依賴「從哪個資料夾啟動」（否則從別處啟動會誤報找不到模型）
-MODEL_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                          "data", "model.pkl")
 _model = None      # 模型清單（集成時多個，推理取機率平均）；None = 沒有可用的模型
 _use_vel = False   # 由 model.pkl 的 use_velocity 決定：輸入加上每幀速度（2026-11 起的模型）
 _classes = []
@@ -77,8 +76,9 @@ try:
         print(f"[模型] 載入成功  {_arch} × {len(_nets)}  裝置：{_device}  輸入 {_in_dim} 維"
               f"  手部濾波：{'啟用' if _clean_tracks else '停用'}"
               f"  詞彙：{_classes}")
+        print(f"[使用模型] {MODEL_LABEL}  檔案：{MODEL_PATH}")
 except FileNotFoundError:
-    print(f"[警告] 找不到 {MODEL_PATH}，請先執行 21.train_model.py")
+    print(f"[警告] 找不到指定模型 {MODEL_PATH}，請還原專案隨附的模型檔。")
 
 
 def is_ready() -> bool:
