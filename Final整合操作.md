@@ -147,3 +147,35 @@ python -X utf8 28.compare_augmentation.py rotation --seed 10
 本版附帶 `data/final_runs/after_1205/` 的完整模型與報告。`data/active_model.json` 已指向它，下載後可直接啟動 `31.web.py --open`，不需要先重新訓練。資料共 16,886 筆、112 個詞；開發用五折準確率 84.44%、Macro F1 83.03%。這不是獨立現場測試成績。
 
 本機備份、原始蒐集包、個人網頁設定及資料整理的完整檔名對照表未上傳。
+
+
+## 完整環境安裝入口
+
+先準備 Python 3.11，再在專案資料夾執行：
+
+```powershell
+python -X utf8 01.setup_env.py
+```
+
+主專案會建立／重用專用 venv，安裝 `requirements.txt` 與其引用的核心套件，包含收集、訓練、FastAPI 網頁、gTTS 朗讀、本機語義修正、繁簡轉換及 Gemini SDK。設定成功後進入選單，從選單啟動網頁可確保使用同一個環境。
+
+若已啟用 Conda 環境，直接裝到該環境：
+
+```powershell
+python -X utf8 01.setup_env.py --current-env
+```
+
+其他選項：
+
+```powershell
+python -X utf8 01.setup_env.py --current-env --no-menu
+python -X utf8 01.setup_env.py --check-only
+```
+
+`--no-menu` 設定完成後離開；`--check-only` 只檢查目前 Python 環境，不建立環境、不安裝套件。每次檢查都會實際匯入套件、建立 MediaPipe 偵測器並執行 `pip check`。若 CUDA 可用，會執行一次小型 GPU 計算確認可運作。
+
+若要指定 GPU 版 PyTorch，可從 [PyTorch 官方安裝頁](https://pytorch.org/get-started/locally/) 取得適合該電腦的 CUDA wheel 索引，透過 `--torch-index-url` 傳入。僅在明確指定此參數時，才會從該官方索引重新安裝 torch。驅動仍由作業系統／NVIDIA 安裝；此程式不變更驅動。指定 CUDA 索引卻無法實際使用 GPU 時，會回報失敗，不會標成安裝完成。
+
+套件清單或其引用檔案有變更，以及舊環境缺套件時，會自動重新補裝並檢查。純收集包仍只安裝收集用的 `requirements-core.txt`，不會多裝訓練與網頁套件。
+
+本機語言模型的權重不是 pip 套件，會在首次使用語義修正時另外下載。安裝自我檢查不會下載語言模型或開啟攝影機。

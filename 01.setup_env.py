@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """一鍵環境設定：建立專用的 Python 環境、裝好套件，然後開啟操作選單。
 
-給 Windows 組員的收集包用：雙擊收集包的「開始.bat」會呼叫本程式。
-組長用 Mac（主專案雙擊「開始.command」），不經過這支程式；它放在主專案只是收集包的來源。
+主專案安裝 requirements.txt（含網頁、語義修正與朗讀）。
+純收集包安裝 requirements-core.txt（不含訓練、網頁與語言模型套件）。
+預設建立專用 venv；已啟用 Conda 時可加 --current-env 安裝到目前環境。
+--check-only 只檢查目前環境；--no-menu 設定完成後不開啟選單。
 
 為什麼要專用環境，而不是直接裝進電腦上的 Python：
   - mediapipe 在 Windows 上，安裝路徑有中文（例如使用者名稱是中文）就讀不到模型檔
@@ -10,10 +12,12 @@
   - 專案若放在 OneDrive 同步的桌面，環境跟著放進去會被同步、被鎖檔而安裝失敗
   → Windows 上環境放在 C:\\Users\\Public\\cyut_venv（短、純英文、不會被同步）
 
-流程：檢查 Python 版本 → 建立環境 → 安裝套件（只有第一次、或套件清單有變才裝）
-     → 自我檢查（真的建立一次 MediaPipe 手部偵測器）→ 開啟選單 02.start.py
+流程：檢查 Python 版本 → 選擇環境 → 安裝／補齊套件 → 每次執行完整自我檢查
+     → 開啟選單 02.start.py；未通過檢查不會留下成功安裝紀錄。
 """
+import argparse
 import hashlib
+import json
 import os
 import re
 import subprocess
@@ -23,10 +27,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
 
-REQ    = ROOT / "requirements-core.txt"
 IS_WIN = os.name == "nt"
 KIT    = not (ROOT / "21.train_model.py").exists()     # 純收集版（03.make_collect_kit.py 產生）沒有訓練程式
-TRAIN_MODULES = {"torch": "torch", "scikit-learn": "sklearn"}   # pip 名稱 → import 名稱；純收集版不裝
+REQ = ROOT / ("requirements-core.txt" if KIT else "requirements.txt")
+SETUP_SCHEMA = "complete-environment-v2"
+PACKAGE_MODULES = {
+    "numpy": "numpy", "opencv-python": "cv2", "mediapipe": "mediapipe",
+    "pillow": "PIL", "torch": "torch", "scikit-learn": "sklearn",
+    "fastapi": "fastapi", "uvicorn": "uvicorn", "gtts": "gtts",
+    "python-dotenv": "dotenv", "transformers": "transformers",
+    "opencc-python-reimplemented": "opencc", "google-genai": "google.genai",
+}
 PY_MIN, PY_MAX = (3, 9), (3, 12)
 PY_URL       = "https://www.python.org/downloads/release/python-3119/"
 VCREDIST_URL = "https://aka.ms/vs/17/release/vc_redist.x64.exe"
@@ -131,17 +142,48 @@ def create_venv(vdir):
 
 
 # ── 安裝套件 ─────────────────────────────────────────────
-def req_fingerprint():
-    return hashlib.sha256(REQ.read_bytes()).hexdigest()[:16]
+def requirement_files(path=None, seen=None, active=None):
+    """Resolve local -r includes, so changes to core requirements also invalidate setup."""
+    path = Path(REQ if path is None else path).resolve()
+    seen = set() if seen is None else seen
+    active = set() if active is None else active
+    if path in active:
+        raise SetupError(f"套件清單有循環引用：{path.name}")
+    if path in seen:
+        return []
+    if not path.is_file():
+        raise SetupError(f"找不到套件清單 {path.name}，專案檔案不完整。", "請重新下載完整專案。")
+    active.add(path)
+    files = [path]
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.split("#", 1)[0].strip()
+        include = re.match(r"^(?:-r\s*|--requirement(?:\s+|=))(.+)$", line)
+        if include:
+            child = include[1].strip().strip("\"'")
+            files.extend(requirement_files(path.parent / child, seen, active))
+    active.remove(path)
+    seen.add(path)
+    return files
+
+
+def req_fingerprint(torch_index_url=None):
+    digest = hashlib.sha256()
+    digest.update(json.dumps([SETUP_SCHEMA, KIT, torch_index_url]).encode())
+    for path in requirement_files():
+        digest.update(path.name.encode("utf-8"))
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:16]
 
 
 def req_names():
-    """requirements-core.txt 裡的套件名稱（小寫）。"""
+    """The selected requirements and all included requirements, normalized by pip name."""
     names = set()
-    for line in REQ.read_text(encoding="utf-8").splitlines():
-        line = line.split("#", 1)[0].strip()
-        if line and not line.startswith("-"):
-            names.add(re.split(r"[<>=!~;\[\s]", line, 1)[0].lower())
+    for path in requirement_files():
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            line = line.split("#", 1)[0].strip()
+            if line and not line.startswith("-"):
+                name = re.split(r"[<>=!~;\[\s]", line, 1)[0].lower()
+                names.add(re.sub(r"[-_.]+", "-", name))
     return names
 
 
@@ -149,22 +191,25 @@ def stamp_path():
     return Path(sys.prefix) / STAMP_NAME
 
 
-def already_installed():
+def already_installed(torch_index_url=None):
     s = stamp_path()
-    return s.exists() and s.read_text(encoding="ascii").strip() == req_fingerprint()
+    return s.exists() and s.read_text(encoding="ascii").strip() == req_fingerprint(torch_index_url)
 
 
-def install_packages():
-    if not REQ.exists():
-        raise SetupError("找不到 requirements-core.txt，專案檔案不完整。", "請重新下載專案。")
+def install_packages(torch_index_url=None):
+    names = req_names()  # Validate the complete include chain before invoking pip.
     say(f"\n{BAR}\n  第一次設定：下載並安裝套件\n{BAR}")
-    if "torch" in req_names():
-        say("需要下載約 420 MB、佔用約 1.5 GB 空間，視網路速度約 5～20 分鐘。")
-    else:
-        say("需要下載約 280 MB、佔用約 1 GB 空間，視網路速度約 3～10 分鐘。")
+    say(f"安裝清單：{REQ.name}（{'純收集版' if KIT else '完整主專案'}）")
+    say("、".join(sorted(names)))
+    if "transformers" in names:
+        say("本機語言模型權重會在首次使用語義修正時另外下載；此步先安裝程式套件。")
     say("畫面會一直跑文字是正常的，請不要關掉視窗。\n")
     pip = [sys.executable, "-m", "pip", "--disable-pip-version-check"]
     subprocess.call(pip + ["install", "--upgrade", "pip", "-q"])   # 舊 pip 較慢且易解析失敗；失敗不影響
+    if torch_index_url and "torch" in names:
+        if subprocess.call(pip + ["install", "--upgrade", "--force-reinstall", "--no-deps",
+                                  "torch", "--index-url", torch_index_url]) != 0:
+            raise SetupError("指定版本的 PyTorch 安裝失敗。", "請核對 PyTorch 官方安裝頁提供的 CUDA 索引網址與顯示卡驅動。")
     if subprocess.call(pip + ["install", "-r", str(REQ)]) != 0:
         raise SetupError(
             "套件安裝失敗。",
@@ -176,19 +221,38 @@ def install_packages():
 
 
 SMOKE = r"""
-import importlib, sys
+import importlib, json, sys
+from importlib.metadata import version
 sys.path.insert(0, ".")
-import numpy, cv2, PIL
+packages = json.loads(sys.argv[1])
+for package, module in packages.items():
+    importlib.import_module(module)
+    print(package + " " + version(package), flush=True)
+if "transformers" in packages:
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+if "fastapi" in packages:
+    from fastapi import FastAPI
+    from pydantic import BaseModel
+if "google-genai" in packages:
+    from google import genai
+import numpy
 import mediapipe as mp
 if not hasattr(mp, "solutions"):
     raise SystemExit("MEDIAPIPE_NO_SOLUTIONS " + getattr(mp, "__version__", "?"))
-extra = [importlib.import_module(m) for m in sys.argv[1:]]   # 訓練用套件，純收集版沒有
 from src.features import MP_HANDS_KWARGS
 img = numpy.zeros((240, 320, 3), numpy.uint8)
 with mp.solutions.hands.Hands(**MP_HANDS_KWARGS) as h:
     h.process(img)
-print(" / ".join(["numpy " + numpy.__version__, "opencv " + cv2.__version__,
-                  "mediapipe " + mp.__version__] + [m.__name__ + " " + m.__version__ for m in extra]))
+if "torch" in packages:
+    import torch
+    gpu = torch.cuda.is_available()
+    print("CUDA_AVAILABLE=" + str(gpu), flush=True)
+    if gpu:
+        # Validate real CUDA execution, not only the presence of an NVIDIA driver.
+        probe = torch.ones(1, device="cuda") + 1
+        torch.cuda.synchronize()
+        print("GPU=" + torch.cuda.get_device_name(0), flush=True)
+print("ALL_DEPENDENCIES_OK", flush=True)
 """
 
 
@@ -208,13 +272,33 @@ def diagnose(err, prefix):
     return SetupError("自我檢查失敗。", "把上面的錯誤訊息截圖傳給組長。")
 
 
-def smoke_test():
+def smoke_test(torch_index_url=None):
     say("\n自我檢查：實際建立 MediaPipe 手部偵測器...")
-    extra = [imp for pip, imp in TRAIN_MODULES.items() if pip in req_names()]
-    r = subprocess.run([sys.executable, "-c", SMOKE, *extra], capture_output=True,
+    names = req_names()
+    unknown = names - set(PACKAGE_MODULES)
+    if unknown:
+        raise SetupError("自我檢查尚未設定這些套件的匯入名稱：" + "、".join(sorted(unknown)))
+    packages = {name: PACKAGE_MODULES[name] for name in sorted(names)}
+    r = subprocess.run([sys.executable, "-c", SMOKE, json.dumps(packages)], capture_output=True,
                        text=True, errors="replace", cwd=str(ROOT))
     if r.returncode == 0:
-        say("  ✅ " + (r.stdout.strip().splitlines() or ["OK"])[-1])
+        if (torch_index_url and re.search(r"/whl/cu\d+", torch_index_url)
+                and "CUDA_AVAILABLE=True" not in r.stdout.splitlines()):
+            raise SetupError("已指定 CUDA 版 PyTorch，但 GPU 計算檢查未通過。",
+                             "請確認有 NVIDIA 顯卡、相容驅動與正確的官方 CUDA 索引；可先執行 nvidia-smi 檢查驅動。")
+        check = subprocess.run([sys.executable, "-m", "pip", "check"], capture_output=True,
+                               text=True, errors="replace")
+        if check.returncode != 0:
+            raise SetupError("套件相依性檢查失敗。", (check.stdout + check.stderr).strip())
+        say("  ✅ 完整套件匯入、MediaPipe 與相依性檢查通過。")
+        for line in r.stdout.splitlines():
+            if line.startswith("CUDA_AVAILABLE="):
+                if line.endswith("True"):
+                    say("  ✅ CUDA GPU 計算測試通過。")
+                else:
+                    say("  裝置：CPU；若要使用 NVIDIA GPU，請用 --torch-index-url 指定官方 CUDA 版 PyTorch。")
+            elif line.startswith("GPU="):
+                say("  " + line)
         return
     err = (r.stderr or "") + (r.stdout or "")
     say("\n".join(err.strip().splitlines()[-8:]))
@@ -249,24 +333,44 @@ def check_dataset(data_dir=None, labels=None):
 
 
 # ── 主流程 ───────────────────────────────────────────────
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--current-env", action="store_true", help="安裝到目前啟用的 Conda／Python 環境")
+    parser.add_argument("--check-only", action="store_true", help="只檢查目前環境，不安裝套件或建立環境")
+    parser.add_argument("--no-menu", action="store_true", help="設定完成後離開，不開啟操作選單")
+    parser.add_argument("--torch-index-url", help="PyTorch 官方 CUDA wheel 索引，例如由官方安裝選擇器取得")
+    args = parser.parse_args(argv)
+    if args.torch_index_url and not re.fullmatch(r"https://download\.pytorch\.org/whl/[A-Za-z0-9_./-]+", args.torch_index_url):
+        parser.error("torch-index-url 請使用 PyTorch 官方 https://download.pytorch.org/whl/ 索引")
     try:
         check_python()
-        vdir = pick_venv_dir(venv_candidates())
+        requirement_files()
+        if args.check_only:
+            smoke_test(args.torch_index_url)
+            return 0
+        vdir = Path(sys.prefix) if args.current_env else pick_venv_dir(venv_candidates())
 
         if not in_venv(vdir):
             if not venv_works(venv_python(vdir)):
                 create_venv(vdir)
             # 交給專用環境裡的 Python 接手，之後裝的套件都會在那裡
             return subprocess.call([str(venv_python(vdir)), str(Path(__file__).resolve()),
-                                    *sys.argv[1:]])
+                                    *(sys.argv[1:] if argv is None else argv)])
 
         # ── 以下在專用環境內執行 ──
-        if not already_installed():
-            install_packages()
-            smoke_test()
-            stamp_path().write_text(req_fingerprint(), encoding="ascii")
-            say(f"\n✅ 環境設定完成（位置：{vdir}）。之後開啟會直接進入選單。")
+        ready = already_installed(args.torch_index_url)
+        if ready:
+            try:
+                smoke_test(args.torch_index_url)
+            except SetupError:
+                say("\n安裝紀錄存在，但環境檢查未通過，重新補裝套件。")
+                ready = False
+        if not ready:
+            stamp_path().unlink(missing_ok=True)
+            install_packages(args.torch_index_url)
+            smoke_test(args.torch_index_url)
+            stamp_path().write_text(req_fingerprint(args.torch_index_url), encoding="ascii")
+        say(f"\n✅ 環境設定完成（位置：{vdir}）。")
 
         warn = check_dataset()
         if warn:
@@ -280,6 +384,8 @@ def main():
         say("\n已中斷。下次重新雙擊「開始.bat」會從中斷的地方繼續。")
         return 1
 
+    if args.no_menu:
+        return 0
     return subprocess.call([sys.executable, str(ROOT / "02.start.py")])
 
 
