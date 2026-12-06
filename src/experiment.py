@@ -25,7 +25,8 @@ def dataset_fingerprint(X, y, groups, classes):
 def code_fingerprints():
     root = Path(__file__).resolve().parent.parent
     names = ("21.train_model.py", "src/model.py", "src/trainer.py", "src/features.py",
-             "src/contrastive.py", "src/experiment.py", "src/dataset.py")
+             "src/contrastive.py", "src/experiment.py", "src/dataset.py",
+             "23.search_dropout.py", "src/dropout_search.py")
     return {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in names}
 
 
@@ -83,10 +84,27 @@ def load_results(path):
     return summary, arrays
 
 
-def validate_comparison(baseline, candidate):
+def validate_comparison(baseline, candidate, allow_difference=None):
     b, ba = baseline
     c, ca = candidate
-    if b["protocol"] != c["protocol"]:
+    limits = {"dropout": (0, 1), "noise_std": (0, None), "rotation_max_rad": (0, np.pi)}
+    if allow_difference not in (None, "dropout", "noise_std", "hand_dropout", "rotation_max_rad"):
+        raise ValueError("不支援的受控差異")
+    bp, cp = dict(b["protocol"]), dict(c["protocol"])
+    if allow_difference is not None:
+        for protocol in (bp, cp):
+            value = protocol.pop(allow_difference, None)
+            if allow_difference == "hand_dropout":
+                valid = isinstance(value, bool)
+            else:
+                low, high = limits[allow_difference]
+                valid = (isinstance(value, (float, int)) and np.isfinite(value) and value >= low
+                         and (high is None or value < high or (allow_difference != "dropout" and value == high)))
+            if not valid:
+                raise ValueError(f"比較需要有效的 {allow_difference} 紀錄")
+        if b["method"] != c["method"]:
+            raise ValueError("受控比較的損失設定必須相同")
+    if bp != cp:
         keys = sorted(k for k in set(b["protocol"]) | set(c["protocol"])
                       if b["protocol"].get(k) != c["protocol"].get(k))
         raise ValueError("比較條件不一致：" + "、".join(keys))
@@ -101,10 +119,10 @@ def validate_comparison(baseline, candidate):
             raise ValueError("預測機率的形狀、範圍或總和不正確")
 
 
-def comparison_report(baseline, candidate, threshold=0.6):
+def comparison_report(baseline, candidate, threshold=0.6, allow_difference=None):
     if not np.isfinite(threshold) or not 0 <= threshold <= 1:
         raise ValueError("信心門檻必須在 0 到 1 之間")
-    validate_comparison(baseline, candidate)
+    validate_comparison(baseline, candidate, allow_difference)
     b, ba = baseline
     c, ca = candidate
     classes = ba["classes"].tolist()
@@ -112,7 +130,9 @@ def comparison_report(baseline, candidate, threshold=0.6):
     bp, cp = ba["proba"].argmax(1), ca["proba"].argmax(1)
     bm = metrics(ba["proba"], true, fold, keep, classes)
     cm = metrics(ca["proba"], true, fold, keep, classes)
-    lines = ["# 手語辨識實驗比較", "", "兩組使用相同資料、切分、種子、素材視圖數與訓練設定。",
+    description = ("兩組僅允許指定參數不同；資料、程式、切分、種子及損失設定均相同。"
+                   if allow_difference == "dropout" else "兩組使用相同資料、切分、種子、素材視圖數與訓練設定。")
+    lines = ["# 手語辨識實驗比較", "", description,
              "此報告是開發用交叉驗證，不能取代未參與調參的測試。", "",
              f"- 基準：{json.dumps(b['method'], ensure_ascii=False)}",
              f"- 實驗：{json.dumps(c['method'], ensure_ascii=False)}", "",
@@ -122,6 +142,9 @@ def comparison_report(baseline, candidate, threshold=0.6):
         x, z = bm[key], cm[key]
         if x is not None and z is not None:
             lines.append(f"| {label} | {x:.2%} | {z:.2%} | {(z-x)*100:+.2f} |")
+    if allow_difference is not None:
+        label = "Dropout" if allow_difference == "dropout" else allow_difference
+        lines += ["", f"{label}：基準 {b['protocol'][allow_difference]}；候選 {c['protocol'][allow_difference]}"]
     lines += ["", "## 各折結果", "", "| 折 | 基準 | 實驗 | 差異（百分點） |",
               "|---|---:|---:|---:|"]
     for k, x in bm["fold_accuracy"].items():

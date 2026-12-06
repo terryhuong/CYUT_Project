@@ -1,3 +1,9 @@
+# Final 整合版
+
+請先閱讀 [Final整合操作.md](Final整合操作.md)。整合設定在 `final_config.json`；入口為 `26.train_final.py`。
+
+已附帶並啟用 `after_1205` 三模型權重，直接執行 `python -X utf8 31.web.py --open` 即可使用。開發用五折準確率 **84.44%**、Macro F1 **83.03%**（16,886 筆、112 個詞）；現場表現仍需實測。
+
 # 手語即時翻譯
 
 **對著鏡頭比台灣手語，系統即時辨識詞彙、組成通順的中文句子並念出來。**
@@ -12,6 +18,7 @@ Python 入口檔已依用途加上編號，檔名對照與流程見 [Python 檔�
 翻譯網頁與攝影機測試固定載入隨附的 `data/supcon_loso_e30_sorted_s10.pkl`：SupCon、三折留一人驗證、30 輪、seed 10；模型以三位組員全部素材重訓後供推論使用。
 直接執行 `python -X utf8 31.web.py --open` 即可，不需再複製模型到 `data/model.pkl`。指定模型設定在 `src/runtime_model.py`；訓練輸出 `data/model.pkl` 不會自動切換網頁模型。
 歷次實驗依驗證方式、輪數與 seed 分類，請由 [實驗產物索引](data/experiments/README.md) 查看模型、OOF 與比較報告。
+第2項 Dropout 自動搜尋入口為 `23.search_dropout.py`，預設五折、固定30輪、單模型、SupCon；可先加 `--dry-run` 查看指令。詳見 [Dropout搜尋操作](Dropout自動搜尋操作.md)。
 只檢查不訓練：`python -X utf8 21.train_model.py --check-only`。CE／SupCon 指令見 [實驗操作](監督式對比學習實驗操作.md)。
 
 ## 功能

@@ -46,7 +46,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, Response, StreamingRes
 from pydantic import BaseModel
 
 from src import camera
-from src.runtime_model import MODEL_FILENAME, MODEL_LABEL
+from src.runtime_model import MODEL_FILENAME, MODEL_LABEL, MODEL_ID
 from src import translate
 from src.font_utils import get_font, put_text
 from src import tts
@@ -248,7 +248,7 @@ class Hub:
 
 def _model_sig():
     """模型的識別：詞數 + 校準過的信心門檻。重訓後會變，存檔的信心門檻就不再沿用。"""
-    return f"{MODEL_FILENAME}:{len(camera.get_classes())}:{camera.default_conf():.4f}"
+    return f"{MODEL_ID}:{len(camera.get_classes())}:{camera.default_conf():.4f}"
 
 
 HUB = Hub()

@@ -1,0 +1,779 @@
+[
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\folds.csv",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/folds.csv",
+    "bytes": 1177,
+    "sha256": "4e625e75146c1545fc13a88403882adaca86899ec588dc2c070a1a0b97dc62e0"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\per_class.csv",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/per_class.csv",
+    "bytes": 51576,
+    "sha256": "e38edcf1389842b50da02fe684491e1d194ac1473ce3fdc70f61e34489ad5cb1"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\ranking.csv",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/ranking.csv",
+    "bytes": 591,
+    "sha256": "34e51e03d51e7a2c6efd5baeb16eb3846a41d617fa3fb45794be1aaf38e73571"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\runs.csv",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/runs.csv",
+    "bytes": 820,
+    "sha256": "e0260ab2bd1f38d1e9e05812ec362da5b82a795661d7dbf133805cafb9d72eaf"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\search_config.json",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/search_config.json",
+    "bytes": 1548,
+    "sha256": "966934920c340bfd4128358c90a13c7c90a085ac0adffe3b261c806877ba7b05"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\summary.json",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/summary.json",
+    "bytes": 5438,
+    "sha256": "316018b401f476490fcde3e9f8f63f5365dbc6131ff18b060bf0ef9a31a5b7a9"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\summary.md",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/summary.md",
+    "bytes": 1109,
+    "sha256": "0987e1651da5aba5450df33b8c1ceb247cb8983a3e297569a24c7764e3bf1769"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\comparisons\\p_0p1_vs_p_0p3_seed_10.md",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/comparisons/p_0p1_vs_p_0p3_seed_10.md",
+    "bytes": 2381,
+    "sha256": "9a08e98ab3bb9c6441eec012d846432c85af5e223b7efae935400acfe26982f4"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\comparisons\\p_0p1_vs_p_0p3_seed_10_per_class.csv",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/comparisons/p_0p1_vs_p_0p3_seed_10_per_class.csv",
+    "bytes": 9908,
+    "sha256": "4f636da1cb2b969c2c09e354f2c4fe5978ec58c44e8e35efee88c8c446ba587f"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\comparisons\\p_0p2_vs_p_0p3_seed_10.md",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/comparisons/p_0p2_vs_p_0p3_seed_10.md",
+    "bytes": 2380,
+    "sha256": "2934e63481da7aba8220862e0f9624989e8ff30b799f4bd58916d6a253beec28"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\comparisons\\p_0p2_vs_p_0p3_seed_10_per_class.csv",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/comparisons/p_0p2_vs_p_0p3_seed_10_per_class.csv",
+    "bytes": 9746,
+    "sha256": "263fd91dbbbf6d24331c94e1f051208384a1ae727e0b0f46e76130a630c09197"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\comparisons\\p_0p5_vs_p_0p3_seed_10.md",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/comparisons/p_0p5_vs_p_0p3_seed_10.md",
+    "bytes": 2381,
+    "sha256": "69d2dfc093c61457df5797d3900f30889275389090531aa9ec8b08b972e88441"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\comparisons\\p_0p5_vs_p_0p3_seed_10_per_class.csv",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/comparisons/p_0p5_vs_p_0p3_seed_10_per_class.csv",
+    "bytes": 9815,
+    "sha256": "27403f065e5121959a3caf76bcef936ac040de7a3da7ddaa3ed7185adc3ed028"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\comparisons\\p_0_vs_p_0p3_seed_10.md",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/comparisons/p_0_vs_p_0p3_seed_10.md",
+    "bytes": 2380,
+    "sha256": "eebe529cb47cb3deb71dabd27764ec2eec278174173bdf25f4f9dde45d5904a7"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\comparisons\\p_0_vs_p_0p3_seed_10_per_class.csv",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/comparisons/p_0_vs_p_0p3_seed_10_per_class.csv",
+    "bytes": 10029,
+    "sha256": "15c84867cea6a39eac28912173c07d9bf0f1477008b94f0b9c481441eb24c5f4"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\p_0\\seed_10\\cv_metrics.json",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/p_0/seed_10/cv_metrics.json",
+    "bytes": 21477,
+    "sha256": "943a25b10a1f9861f8ca728ccc5e5d652afa6f8863243da2751c359c138bbdc9"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\p_0\\seed_10\\cv_oof.npz",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/p_0/seed_10/cv_oof.npz",
+    "bytes": 7019193,
+    "sha256": "41eae98a060d718749b6a5ab29553e4af44dfda108e010f7c355043fbd58fb7e"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\p_0\\seed_10\\cv_report.txt",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/p_0/seed_10/cv_report.txt",
+    "bytes": 8541,
+    "sha256": "52c594002c8797efe79504dccd110be442cc062572c775a48d35d0987df7ac74"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\p_0p1\\seed_10\\cv_metrics.json",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/p_0p1/seed_10/cv_metrics.json",
+    "bytes": 21401,
+    "sha256": "825bb732e7bb3510a29539b9cd78c466da7cc7a72cadca45ed0769d65e4587e3"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\p_0p1\\seed_10\\cv_oof.npz",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/p_0p1/seed_10/cv_oof.npz",
+    "bytes": 6998441,
+    "sha256": "3856f0e17a2a5075e2aacaab0f5aae46d94deecee4f517ae51e218de007f4c62"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\p_0p1\\seed_10\\cv_report.txt",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/p_0p1/seed_10/cv_report.txt",
+    "bytes": 8533,
+    "sha256": "3570762a7be79884633af9d2a886b1e90615d3b5cedd259a9a40138bb180a8bc"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\p_0p2\\seed_10\\cv_metrics.json",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/p_0p2/seed_10/cv_metrics.json",
+    "bytes": 21329,
+    "sha256": "c067ffd59ea85237ff76fb8050d656a01b72f66ed85b6b1adc2c0ccdac00dc50"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\p_0p2\\seed_10\\cv_oof.npz",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/p_0p2/seed_10/cv_oof.npz",
+    "bytes": 7007067,
+    "sha256": "e594bda5ecec73222fab3b037045d170b7cd6034e10b7b20673d40135ccb3347"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\p_0p2\\seed_10\\cv_report.txt",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/p_0p2/seed_10/cv_report.txt",
+    "bytes": 8536,
+    "sha256": "c9a712900e9abae43579abce821bf9945dbae3868ff59a5af69caa747d3f4ec4"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\p_0p3\\seed_10\\cv_metrics.json",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/p_0p3/seed_10/cv_metrics.json",
+    "bytes": 21322,
+    "sha256": "e36bb730ddef22080b03118a5ad060755393b5f449b5b2cfb010000c326bc12e"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\p_0p3\\seed_10\\cv_oof.npz",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/p_0p3/seed_10/cv_oof.npz",
+    "bytes": 7021228,
+    "sha256": "6d0f56598546f11e1b41c614fb73a16c09286e2172e9d284288e6881f7976d21"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\p_0p3\\seed_10\\cv_report.txt",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/p_0p3/seed_10/cv_report.txt",
+    "bytes": 8542,
+    "sha256": "90aa1c683fff8110edc5ed126ed90e46383351c36e860184e56ecd156501c26a"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\p_0p5\\seed_10\\cv_metrics.json",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/p_0p5/seed_10/cv_metrics.json",
+    "bytes": 21201,
+    "sha256": "3da09aece3d86031ae13ff00ad578ccfb42c52c65b5c481eecd6b7ce646e14c8"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\p_0p5\\seed_10\\cv_oof.npz",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/p_0p5/seed_10/cv_oof.npz",
+    "bytes": 7077621,
+    "sha256": "116fefc3854490bc69c9b19cb653e84a9275c1467f63239047124c7af9c00380"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\coarse_session_e30_s10\\p_0p5\\seed_10\\cv_report.txt",
+    "path": "data/experiments/imported/dropout/coarse_session_e30_s10/p_0p5/seed_10/cv_report.txt",
+    "bytes": 8542,
+    "sha256": "4c3959de247d86cfda3efd2fc0605c155db6e9c4d43a6b482d42cf02b08c25de"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\ensemble_summary.json",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/ensemble_summary.json",
+    "bytes": 97198,
+    "sha256": "9e18197220744932c6a391abc880ebdc000d0c8f8e2585c136a15bc5f199e8c9"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\folds.csv",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/folds.csv",
+    "bytes": 1253,
+    "sha256": "5ae6ce96c968e231a926935723dffe7fe77e9a01fbf8d3505cb56ed9ef7b1134"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\per_class.csv",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/per_class.csv",
+    "bytes": 59029,
+    "sha256": "774aef29377a86cd2108506788760bdeff77d4d1d302ab83e375810f1b25cc24"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\ranking.csv",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/ranking.csv",
+    "bytes": 384,
+    "sha256": "5b05c3f6aa6b0510543f732f8aa087577ef6867850dde7fca93a3ba65971af9b"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\runs.csv",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/runs.csv",
+    "bytes": 896,
+    "sha256": "d40fcda1092b8d6116e8c5a8f0442c9d5510db1ca869b7fa315d9dcd2e6a7ebe"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\search_config.json",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/search_config.json",
+    "bytes": 1535,
+    "sha256": "26f964b4a9b676991274fdff983b8307bbb9b6617a8a70dc9483ccd333bf8360"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\summary.json",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/summary.json",
+    "bytes": 4801,
+    "sha256": "a07106f52ce0be86bbc4c35f4d2aa6dc33c764aeddd9eae89e3c080defb1f8e5"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\summary.md",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/summary.md",
+    "bytes": 989,
+    "sha256": "f114a4849a794e9af6a6330b0d7c790afcd1daa4ad74f756823d6fb4b88d9ea9"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\comparisons\\p_0p2_vs_p_0p3_seed_0.md",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/comparisons/p_0p2_vs_p_0p3_seed_0.md",
+    "bytes": 2378,
+    "sha256": "d19952eea7b4b031f94f06e178b39bdf5628ff6e593d5f30593a512023e65f37"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\comparisons\\p_0p2_vs_p_0p3_seed_0_per_class.csv",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/comparisons/p_0p2_vs_p_0p3_seed_0_per_class.csv",
+    "bytes": 9773,
+    "sha256": "86700ee3577c4ede02a2fd622ee53d429a385c6b74afb4eaab10e39d2a9bcd6a"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\comparisons\\p_0p2_vs_p_0p3_seed_10.md",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/comparisons/p_0p2_vs_p_0p3_seed_10.md",
+    "bytes": 2380,
+    "sha256": "2934e63481da7aba8220862e0f9624989e8ff30b799f4bd58916d6a253beec28"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\comparisons\\p_0p2_vs_p_0p3_seed_10_per_class.csv",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/comparisons/p_0p2_vs_p_0p3_seed_10_per_class.csv",
+    "bytes": 9746,
+    "sha256": "263fd91dbbbf6d24331c94e1f051208384a1ae727e0b0f46e76130a630c09197"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\comparisons\\p_0p2_vs_p_0p3_seed_20.md",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/comparisons/p_0p2_vs_p_0p3_seed_20.md",
+    "bytes": 2374,
+    "sha256": "0a8b215be6e67d04930637830e5c1c40d9dcfc73a6e4f697e074a7006134b47c"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\comparisons\\p_0p2_vs_p_0p3_seed_20_per_class.csv",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/comparisons/p_0p2_vs_p_0p3_seed_20_per_class.csv",
+    "bytes": 9889,
+    "sha256": "9a0dd5f26be59b1d5562b93cb5ce77ba497b397955512ecc8ed1a1f258ccfad9"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\p_0p2\\seed_0\\cv_metrics.json",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/p_0p2/seed_0/cv_metrics.json",
+    "bytes": 21440,
+    "sha256": "f59b8cdfd82d37cfa26372cabe1778f6897c50ca4fde221f4c8525e846482206"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\p_0p2\\seed_0\\cv_oof.npz",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/p_0p2/seed_0/cv_oof.npz",
+    "bytes": 7003371,
+    "sha256": "7fc8f73ec736c53b475ca5a80444ebe98f2ea8af574892b51b4c70953535b2c7"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\p_0p2\\seed_0\\cv_report.txt",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/p_0p2/seed_0/cv_report.txt",
+    "bytes": 8535,
+    "sha256": "6bc2a55a559479e058429a4ea09cdc1b5c58f4d3608c4b55c8376f20474ab9e6"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\p_0p2\\seed_10\\cv_metrics.json",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/p_0p2/seed_10/cv_metrics.json",
+    "bytes": 21329,
+    "sha256": "c067ffd59ea85237ff76fb8050d656a01b72f66ed85b6b1adc2c0ccdac00dc50"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\p_0p2\\seed_10\\cv_oof.npz",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/p_0p2/seed_10/cv_oof.npz",
+    "bytes": 7007067,
+    "sha256": "e594bda5ecec73222fab3b037045d170b7cd6034e10b7b20673d40135ccb3347"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\p_0p2\\seed_10\\cv_report.txt",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/p_0p2/seed_10/cv_report.txt",
+    "bytes": 8536,
+    "sha256": "c9a712900e9abae43579abce821bf9945dbae3868ff59a5af69caa747d3f4ec4"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\p_0p2\\seed_20\\cv_metrics.json",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/p_0p2/seed_20/cv_metrics.json",
+    "bytes": 21298,
+    "sha256": "4336e64da1c2aecbb89336a57d18c5f847e7c5df3ee24d63ef490de7302de7f4"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\p_0p2\\seed_20\\cv_oof.npz",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/p_0p2/seed_20/cv_oof.npz",
+    "bytes": 7009021,
+    "sha256": "67ff3d78d59f625169d07ac675424e12452309d3c30dd99bbb825978953f4888"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\p_0p2\\seed_20\\cv_report.txt",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/p_0p2/seed_20/cv_report.txt",
+    "bytes": 8542,
+    "sha256": "bf126f61468fec1f1cd034a816d355d323bb9607205846d696623431276c8f3f"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\p_0p3\\seed_0\\cv_metrics.json",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/p_0p3/seed_0/cv_metrics.json",
+    "bytes": 21404,
+    "sha256": "c75332507b7d93f2c215e40c309af770a3839bd91de28dffd8095476426dee16"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\p_0p3\\seed_0\\cv_oof.npz",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/p_0p3/seed_0/cv_oof.npz",
+    "bytes": 7019998,
+    "sha256": "fb4e349297f7deef248d371a6a473b4af5f2aecd9d74089ab8e50cd629c91036"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\p_0p3\\seed_0\\cv_report.txt",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/p_0p3/seed_0/cv_report.txt",
+    "bytes": 8544,
+    "sha256": "b21743ac1fd3996a7b4877f5d87d7e334c5c06837f1e768e7f0332461de960de"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\p_0p3\\seed_10\\cv_metrics.json",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/p_0p3/seed_10/cv_metrics.json",
+    "bytes": 21322,
+    "sha256": "e36bb730ddef22080b03118a5ad060755393b5f449b5b2cfb010000c326bc12e"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\p_0p3\\seed_10\\cv_oof.npz",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/p_0p3/seed_10/cv_oof.npz",
+    "bytes": 7021228,
+    "sha256": "6d0f56598546f11e1b41c614fb73a16c09286e2172e9d284288e6881f7976d21"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\p_0p3\\seed_10\\cv_report.txt",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/p_0p3/seed_10/cv_report.txt",
+    "bytes": 8542,
+    "sha256": "90aa1c683fff8110edc5ed126ed90e46383351c36e860184e56ecd156501c26a"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\p_0p3\\seed_20\\cv_metrics.json",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/p_0p3/seed_20/cv_metrics.json",
+    "bytes": 21367,
+    "sha256": "6a37c82eafc85c3fbd68089708298d1b85a52ef4097ad19cf9d6407a97246a3b"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\p_0p3\\seed_20\\cv_oof.npz",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/p_0p3/seed_20/cv_oof.npz",
+    "bytes": 7024792,
+    "sha256": "3a36389d202a53787d5e13f437441988849877ce14029c928de58a7369babbf4"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_session_f5_e30_3seeds\\p_0p3\\seed_20\\cv_report.txt",
+    "path": "data/experiments/imported/dropout/ensemble_session_f5_e30_3seeds/p_0p3/seed_20/cv_report.txt",
+    "bytes": 8545,
+    "sha256": "ab6631418e5511f82436ff4eec24b2d49a4a837489cda31af15d9a678cfe3b8b"
+  },
+  {
+    "project": "dropout",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-latest\\data\\experiments\\dropout_search\\ensemble_signer_e30_3seeds\\search_config.json",
+    "path": "data/experiments/imported/dropout/ensemble_signer_e30_3seeds/search_config.json",
+    "bytes": 1534,
+    "sha256": "6936cab765d5597d7bf05bb9b6cce29b0f86be012dc594b4029fdf5ae67ee8cc"
+  },
+  {
+    "project": "confidence",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-confidence\\data\\experiments\\confidence\\thresholds_20261204_044804_155337.json",
+    "path": "data/experiments/imported/confidence/thresholds_20261204_044804_155337.json",
+    "bytes": 150376,
+    "sha256": "393dc5b8ad2e4933e780ca41fdd18cbda2873ff710fa8508b42b9909d6cfb2b4"
+  },
+  {
+    "project": "confidence",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-confidence\\data\\experiments\\confidence\\thresholds_20261204_044804_155337.md",
+    "path": "data/experiments/imported/confidence/thresholds_20261204_044804_155337.md",
+    "bytes": 3085,
+    "sha256": "0d368fbe75bdf369ef981a96d2981fbe872ba4b839e52354c45546c91f2a021c"
+  },
+  {
+    "project": "confidence",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-confidence\\data\\experiments\\confidence\\thresholds_20261204_045007_204402.json",
+    "path": "data/experiments/imported/confidence/thresholds_20261204_045007_204402.json",
+    "bytes": 150376,
+    "sha256": "393dc5b8ad2e4933e780ca41fdd18cbda2873ff710fa8508b42b9909d6cfb2b4"
+  },
+  {
+    "project": "confidence",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-confidence\\data\\experiments\\confidence\\thresholds_20261204_045007_204402.md",
+    "path": "data/experiments/imported/confidence/thresholds_20261204_045007_204402.md",
+    "bytes": 3085,
+    "sha256": "0d368fbe75bdf369ef981a96d2981fbe872ba4b839e52354c45546c91f2a021c"
+  },
+  {
+    "project": "handdrop",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-handdrop\\data\\experiments\\handdrop\\compare_e30_s0_20261204_023714.md",
+    "path": "data/experiments/imported/handdrop/compare_e30_s0_20261204_023714.md",
+    "bytes": 5047,
+    "sha256": "25ae52b88da4934bfe97cffed62b8be0b0814f4fdcca857bc3ee348334b0210d"
+  },
+  {
+    "project": "handdrop",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-handdrop\\data\\experiments\\handdrop\\compare_e30_s10_20261204_042058.md",
+    "path": "data/experiments/imported/handdrop/compare_e30_s10_20261204_042058.md",
+    "bytes": 5048,
+    "sha256": "0f03f539565322f42f2fada1f9de8deb61c819fa58650ad85f04c45c7951a1ef"
+  },
+  {
+    "project": "low-recall",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-low-recall\\data\\low_recall_reports\\20261204_045640\\confusions.csv",
+    "path": "data/experiments/imported/low-recall/20261204_045640/confusions.csv",
+    "bytes": 13879,
+    "sha256": "c19e6b25504f8c0d12ad4d51284a3a91874ec5bd73ccc267d9f9d21ef722e065"
+  },
+  {
+    "project": "low-recall",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-low-recall\\data\\low_recall_reports\\20261204_045640\\prediction_errors.csv",
+    "path": "data/experiments/imported/low-recall/20261204_045640/prediction_errors.csv",
+    "bytes": 38340,
+    "sha256": "6395b3dedb597e531d99f5ee72f1be2e8200354f6358be25c700b3b366bce9ec"
+  },
+  {
+    "project": "low-recall",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-low-recall\\data\\low_recall_reports\\20261204_045640\\report.md",
+    "path": "data/experiments/imported/low-recall/20261204_045640/report.md",
+    "bytes": 2744,
+    "sha256": "f68bada572ed01fc7f0b512667f211f221e93794c8f33ba67ae492bf7253703f"
+  },
+  {
+    "project": "low-recall",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-low-recall\\data\\low_recall_reports\\20261204_045640\\review_template.csv",
+    "path": "data/experiments/imported/low-recall/20261204_045640/review_template.csv",
+    "bytes": 3846,
+    "sha256": "997536dd2e57ceceef1dc4f23a23d7554201c78481584b43a023378ea985923c"
+  },
+  {
+    "project": "low-recall",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-low-recall\\data\\low_recall_reports\\20261204_045640\\samples.csv",
+    "path": "data/experiments/imported/low-recall/20261204_045640/samples.csv",
+    "bytes": 262100,
+    "sha256": "6bbfeac795230319c54f3270d6e5077f0c592cc442da89100a6e2d6c46495d99"
+  },
+  {
+    "project": "low-recall",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-low-recall\\data\\low_recall_reports\\20261204_045640\\word_groups.csv",
+    "path": "data/experiments/imported/low-recall/20261204_045640/word_groups.csv",
+    "bytes": 2459,
+    "sha256": "4e3a8676baf7ab39039a2be632601e919dd5f206f8d6e3df8ebaf98c6f2ba558"
+  },
+  {
+    "project": "low-recall",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-low-recall\\data\\low_recall_reports\\initial_seed10\\confusions.csv",
+    "path": "data/experiments/imported/low-recall/initial_seed10/confusions.csv",
+    "bytes": 13879,
+    "sha256": "c19e6b25504f8c0d12ad4d51284a3a91874ec5bd73ccc267d9f9d21ef722e065"
+  },
+  {
+    "project": "low-recall",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-low-recall\\data\\low_recall_reports\\initial_seed10\\prediction_errors.csv",
+    "path": "data/experiments/imported/low-recall/initial_seed10/prediction_errors.csv",
+    "bytes": 38340,
+    "sha256": "6395b3dedb597e531d99f5ee72f1be2e8200354f6358be25c700b3b366bce9ec"
+  },
+  {
+    "project": "low-recall",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-low-recall\\data\\low_recall_reports\\initial_seed10\\report.md",
+    "path": "data/experiments/imported/low-recall/initial_seed10/report.md",
+    "bytes": 2932,
+    "sha256": "0b6a8b84b102641e9543e6815e7b0e1b5ecbcb6e635df2e9b521b9dbf3352d05"
+  },
+  {
+    "project": "low-recall",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-low-recall\\data\\low_recall_reports\\initial_seed10\\review_template.csv",
+    "path": "data/experiments/imported/low-recall/initial_seed10/review_template.csv",
+    "bytes": 3846,
+    "sha256": "997536dd2e57ceceef1dc4f23a23d7554201c78481584b43a023378ea985923c"
+  },
+  {
+    "project": "low-recall",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-low-recall\\data\\low_recall_reports\\initial_seed10\\samples.csv",
+    "path": "data/experiments/imported/low-recall/initial_seed10/samples.csv",
+    "bytes": 262100,
+    "sha256": "6bbfeac795230319c54f3270d6e5077f0c592cc442da89100a6e2d6c46495d99"
+  },
+  {
+    "project": "low-recall",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-low-recall\\data\\low_recall_reports\\initial_seed10\\word_groups.csv",
+    "path": "data/experiments/imported/low-recall/initial_seed10/word_groups.csv",
+    "bytes": 2459,
+    "sha256": "4e3a8676baf7ab39039a2be632601e919dd5f206f8d6e3df8ebaf98c6f2ba558"
+  },
+  {
+    "project": "noise",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-noise\\data\\noise_experiments\\comparison_e30_s0.md",
+    "path": "data/experiments/imported/noise/comparison_e30_s0.md",
+    "bytes": 731,
+    "sha256": "fdd83656f987170675e73886be244c0171bb13df3f532558f481d9ddb4c2e57e"
+  },
+  {
+    "project": "noise",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-noise\\data\\noise_experiments\\comparison_e30_s0_per_class.csv",
+    "path": "data/experiments/imported/noise/comparison_e30_s0_per_class.csv",
+    "bytes": 9992,
+    "sha256": "fced1814d8573170253097fd93db980a89b2bf367496608d44df7aa74759a68c"
+  },
+  {
+    "project": "noise",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-noise\\data\\noise_experiments\\comparison_e30_s10.md",
+    "path": "data/experiments/imported/noise/comparison_e30_s10.md",
+    "bytes": 731,
+    "sha256": "0dd21610cd5d8e133f34a4c002e308b9f88dc1524f611ac4d679ee04508d4d2c"
+  },
+  {
+    "project": "noise",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-noise\\data\\noise_experiments\\comparison_e30_s10_per_class.csv",
+    "path": "data/experiments/imported/noise/comparison_e30_s10_per_class.csv",
+    "bytes": 9676,
+    "sha256": "bd320e8debda2ffa1b49f62a02d95fb4fc607a6637b1756cb664b7c55c9c526a"
+  },
+  {
+    "project": "noise",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-noise\\data\\noise_experiments\\original_e30_s0_metrics.json",
+    "path": "data/experiments/imported/noise/original_e30_s0_metrics.json",
+    "bytes": 20494,
+    "sha256": "2d642f15021e00c77fdf52db72f5490a044d8055611a580c7a8596420c9e8db1"
+  },
+  {
+    "project": "noise",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-noise\\data\\noise_experiments\\original_e30_s0_oof.npz",
+    "path": "data/experiments/imported/noise/original_e30_s0_oof.npz",
+    "bytes": 7030789,
+    "sha256": "922d1ed29d08bbc9fb39cb1ebf9a5b818957c471c4eeeeb084054f08f5d45169"
+  },
+  {
+    "project": "noise",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-noise\\data\\noise_experiments\\original_e30_s0_report.txt",
+    "path": "data/experiments/imported/noise/original_e30_s0_report.txt",
+    "bytes": 8333,
+    "sha256": "47fc122f95ea7eaf3cdc506f213155f50b6d41eba3bac1761d4a1b70eafeab48"
+  },
+  {
+    "project": "noise",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-noise\\data\\noise_experiments\\original_e30_s10_metrics.json",
+    "path": "data/experiments/imported/noise/original_e30_s10_metrics.json",
+    "bytes": 20399,
+    "sha256": "5500c75cf3afa19a5f7a48ece44a2c59ebcee80a8737b06ebd521e66bfacef3b"
+  },
+  {
+    "project": "noise",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-noise\\data\\noise_experiments\\original_e30_s10_oof.npz",
+    "path": "data/experiments/imported/noise/original_e30_s10_oof.npz",
+    "bytes": 7026778,
+    "sha256": "0549256aa42a3fdd840de17e033e0ad2db6d57ddd99be16b536b8a4d2e1aefbe"
+  },
+  {
+    "project": "noise",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-noise\\data\\noise_experiments\\original_e30_s10_report.txt",
+    "path": "data/experiments/imported/noise/original_e30_s10_report.txt",
+    "bytes": 8345,
+    "sha256": "d511f91155e1633328abd689d79a50b88cd3c7dfb68e4eb6f516564039703d2e"
+  },
+  {
+    "project": "noise",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-noise\\data\\noise_experiments\\reduced_e30_s0_metrics.json",
+    "path": "data/experiments/imported/noise/reduced_e30_s0_metrics.json",
+    "bytes": 20614,
+    "sha256": "fd57a31f9a65025f23f22a4ac294dd0681e20281594264ed623dfc134379edb7"
+  },
+  {
+    "project": "noise",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-noise\\data\\noise_experiments\\reduced_e30_s0_oof.npz",
+    "path": "data/experiments/imported/noise/reduced_e30_s0_oof.npz",
+    "bytes": 7032321,
+    "sha256": "f2b9173625d717e8d837b8a11d883af7faa4e3c7c22d6c2da91d27cb448ac0c7"
+  },
+  {
+    "project": "noise",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-noise\\data\\noise_experiments\\reduced_e30_s0_report.txt",
+    "path": "data/experiments/imported/noise/reduced_e30_s0_report.txt",
+    "bytes": 8330,
+    "sha256": "7fd614ffc26378246404bc674a403d4e17f7938a899520d90b201f58745ef964"
+  },
+  {
+    "project": "noise",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-noise\\data\\noise_experiments\\reduced_e30_s10_metrics.json",
+    "path": "data/experiments/imported/noise/reduced_e30_s10_metrics.json",
+    "bytes": 20590,
+    "sha256": "c84fcd0817e2c694d55e923f93aee628ead28e5f5fc821a3b0d9d06176f2bcae"
+  },
+  {
+    "project": "noise",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-noise\\data\\noise_experiments\\reduced_e30_s10_oof.npz",
+    "path": "data/experiments/imported/noise/reduced_e30_s10_oof.npz",
+    "bytes": 7030821,
+    "sha256": "1f8bfca4ea6cf81c705bf32cd773d7d8009cb482cf89cc1eaf7167d31a83224e"
+  },
+  {
+    "project": "noise",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-noise\\data\\noise_experiments\\reduced_e30_s10_report.txt",
+    "path": "data/experiments/imported/noise/reduced_e30_s10_report.txt",
+    "bytes": 8354,
+    "sha256": "dd051afbb190fddc7c4530eb525ba4698bd3d971966b0487b888f6049eeb01ae"
+  },
+  {
+    "project": "rotation",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-rotation\\data\\experiments\\rotation\\session_f5_e30_s0_20261204_195112\\comparison.md",
+    "path": "data/experiments/imported/rotation/session_f5_e30_s0_20261204_195112/comparison.md",
+    "bytes": 2415,
+    "sha256": "62f41899a7f6a17a258f88152624ce2cdf1724782f99579ea0db9a61ab07204a"
+  },
+  {
+    "project": "rotation",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-rotation\\data\\experiments\\rotation\\session_f5_e30_s0_20261204_195112\\comparison_per_class.csv",
+    "path": "data/experiments/imported/rotation/session_f5_e30_s0_20261204_195112/comparison_per_class.csv",
+    "bytes": 10021,
+    "sha256": "081916c0b503d059bf15891890d54a4eaba468f880a47f55bf06670cf39a9055"
+  },
+  {
+    "project": "rotation",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-rotation\\data\\experiments\\rotation\\session_f5_e30_s0_20261204_195112\\original_metrics.json",
+    "path": "data/experiments/imported/rotation/session_f5_e30_s0_20261204_195112/original_metrics.json",
+    "bytes": 21230,
+    "sha256": "6af476cf019f85e2f024f695367b1bc760d711a33d0f12f07506057814c2752e"
+  },
+  {
+    "project": "rotation",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-rotation\\data\\experiments\\rotation\\session_f5_e30_s0_20261204_195112\\original_oof.npz",
+    "path": "data/experiments/imported/rotation/session_f5_e30_s0_20261204_195112/original_oof.npz",
+    "bytes": 7025655,
+    "sha256": "dedf45ec694ee7d0b836b40e57f4defea18fb84bd0f40602b24fd2981a573b8c"
+  },
+  {
+    "project": "rotation",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-rotation\\data\\experiments\\rotation\\session_f5_e30_s0_20261204_195112\\original_report.txt",
+    "path": "data/experiments/imported/rotation/session_f5_e30_s0_20261204_195112/original_report.txt",
+    "bytes": 8502,
+    "sha256": "df0230d534a3c90e2b1a4c2c8a96c3d3a1de578254e14329ef8ab81140a4636a"
+  },
+  {
+    "project": "rotation",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-rotation\\data\\experiments\\rotation\\session_f5_e30_s0_20261204_195112\\reduced_metrics.json",
+    "path": "data/experiments/imported/rotation/session_f5_e30_s0_20261204_195112/reduced_metrics.json",
+    "bytes": 21262,
+    "sha256": "eaf7c8a3d0bc1374cb2d2f0eb4d90a2894da667976d1d66ee4079ee731a12f43"
+  },
+  {
+    "project": "rotation",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-rotation\\data\\experiments\\rotation\\session_f5_e30_s0_20261204_195112\\reduced_oof.npz",
+    "path": "data/experiments/imported/rotation/session_f5_e30_s0_20261204_195112/reduced_oof.npz",
+    "bytes": 7026086,
+    "sha256": "280e47c6131ea042e7382f07563072faa652a73775cd87bf64576a1678eb5820"
+  },
+  {
+    "project": "rotation",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-rotation\\data\\experiments\\rotation\\session_f5_e30_s0_20261204_195112\\reduced_report.txt",
+    "path": "data/experiments/imported/rotation/session_f5_e30_s0_20261204_195112/reduced_report.txt",
+    "bytes": 8499,
+    "sha256": "306d604ae0fa32aa0c7ea6204358cd664981a414179e33939f6cfcc9d6b600fd"
+  },
+  {
+    "project": "rotation",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-rotation\\data\\experiments\\rotation\\session_f5_e30_s10_20261205_012617\\original_metrics.json",
+    "path": "data/experiments/imported/rotation/session_f5_e30_s10_20261205_012617/original_metrics.json",
+    "bytes": 21281,
+    "sha256": "6d71e3b35c8797f57226d2f321185febf27929fb207823057dd030c5bb1910bd"
+  },
+  {
+    "project": "rotation",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-rotation\\data\\experiments\\rotation\\session_f5_e30_s10_20261205_012617\\original_oof.npz",
+    "path": "data/experiments/imported/rotation/session_f5_e30_s10_20261205_012617/original_oof.npz",
+    "bytes": 7031759,
+    "sha256": "d5b121183f5713341bae1ca0e0045c01e64b351e86144a0c329ded4013ae4e7f"
+  },
+  {
+    "project": "rotation",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-rotation\\data\\experiments\\rotation\\session_f5_e30_s10_20261205_012617\\original_report.txt",
+    "path": "data/experiments/imported/rotation/session_f5_e30_s10_20261205_012617/original_report.txt",
+    "bytes": 8497,
+    "sha256": "47d8b2ab271efc7d539cce222a87b95803105dc125d8a88306bcc53f2a83f0b3"
+  },
+  {
+    "project": "rotation",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-rotation\\data\\experiments\\rotation\\signer_e30_s0_20261204_045039_196236\\original_metrics.json",
+    "path": "data/experiments/imported/rotation/signer_e30_s0_20261204_045039_196236/original_metrics.json",
+    "bytes": 21427,
+    "sha256": "91350f86a90711c0074b6444744b2cedeb2f59200bac226a68b57931cc9b2330"
+  },
+  {
+    "project": "rotation",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-rotation\\data\\experiments\\rotation\\signer_e30_s0_20261204_045039_196236\\original_oof.npz",
+    "path": "data/experiments/imported/rotation/signer_e30_s0_20261204_045039_196236/original_oof.npz",
+    "bytes": 7028134,
+    "sha256": "5b93bcfc87ff4117b864083a50008f05c6c88da142ff3b74d8b761ca6d866349"
+  },
+  {
+    "project": "rotation",
+    "source": "D:\\Visual_Studio_Code_Project\\python_project(Ai_sign_language)\\RUI057\\CYUT_Project-rotation\\data\\experiments\\rotation\\signer_e30_s0_20261204_045039_196236\\original_report.txt",
+    "path": "data/experiments/imported/rotation/signer_e30_s0_20261204_045039_196236/original_report.txt",
+    "bytes": 8517,
+    "sha256": "22d0ec0427ab9e3b38d0ba154fcf5e3c2f16d9f9998665c37bc0ffe58773b20f"
+  }
+]

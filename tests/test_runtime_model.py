@@ -5,13 +5,13 @@ import unittest
 
 import torch
 
-from src.runtime_model import MODEL_PATH
+from src.runtime_model import MODEL_PATH, BASELINE_PATH
 from src.model import build_model
 
 
 class RuntimeModelTests(unittest.TestCase):
     def test_shipped_model_matches_reviewed_loso_experiment_and_loads(self):
-        raw = MODEL_PATH.read_bytes()
+        raw = BASELINE_PATH.read_bytes()
         self.assertEqual(hashlib.sha256(raw).hexdigest(),
                          '181618c370f10b0972ef7a91fe8860993cf7a19e8527512480ee51384e01c595')
         payload = pickle.loads(raw)

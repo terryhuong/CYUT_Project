@@ -32,7 +32,7 @@ class EntryPointPathTests(unittest.TestCase):
                 menu.do_test()
                 menu.do_web(confirm=False)
             self.assertEqual([c.args[0][1] for c in call.call_args_list],
-                             ["04.collect_data.py", "21.train_model.py", "10.check_dataset.py",
+                             ["04.collect_data.py", "26.train_final.py", "10.check_dataset.py",
                               "30.test_model.py", "31.web.py"])
 
     def test_training_launcher_preserves_arguments(self):
@@ -42,7 +42,7 @@ class EntryPointPathTests(unittest.TestCase):
             entry.run_training(True, 2, 3, "other.pkl")
         command = run.call_args.args[0]
         self.assertEqual(Path(command[1]).name, "21.train_model.py")
-        self.assertEqual(command[2:], ["--epochs", "2", "--folds", "3", "--quick", "--out", "other.pkl"])
+        self.assertEqual(command[2:], ["--epochs", "2", "--folds", "3", "--cv-mode", "session", "--quick", "--out", "other.pkl"])
 
     def test_generated_kit_has_numbered_files_and_collect_only_mode(self):
         kit = load_entrypoint("make_collect_kit", "03.make_collect_kit.py")

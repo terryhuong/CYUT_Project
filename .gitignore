@@ -24,3 +24,20 @@ data/experiments/*
 !data/experiments/index.json
 !data/experiments/loso_3fold/
 !data/experiments/session_5fold/
+
+# Final 本機備份、完整訓練產物與啟用設定
+.integration-backups/
+data/final_runs/*
+!data/final_runs/after_1205/
+data/active_model.json.tmp
+data/low_recall_reports/
+
+# Local dataset snapshots
+.dataset-backups/
+
+# Reviewed experiment evidence and local-only collection packages
+!data/experiments/imported/
+.vscode/
+12_5手語資料/
+手語資料_*/
+reports/dataset_classification/

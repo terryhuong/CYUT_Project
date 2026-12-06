@@ -6,6 +6,7 @@
   GestureLSTM 73.8% / 73.5%（兩個種子）→ ConvLSTM＋速度特徵 77.2%，五折全部較好。
 """
 import torch
+import math
 import torch.nn as nn
 
 
@@ -58,8 +59,11 @@ class ConvLSTM(nn.Module):
 ARCHS = {"lstm": GestureLSTM, "convlstm": ConvLSTM}
 
 
-def build_model(arch, feat_dim, num_classes, hidden=128, num_layers=2):
+def build_model(arch, feat_dim, num_classes, hidden=128, num_layers=2, dropout=0.3):
     """依 model.pkl 的 arch 名稱建立模型；沒有 arch 的舊模型是 "lstm"。"""
     if arch not in ARCHS:
         raise ValueError(f"不認得的模型架構 {arch!r}（可用：{', '.join(ARCHS)}）")
-    return ARCHS[arch](feat_dim, hidden=hidden, num_layers=num_layers, num_classes=num_classes)
+    if not math.isfinite(dropout) or not 0 <= dropout < 1:
+        raise ValueError("Dropout 必須是有限數值且 0 <= p < 1")
+    return ARCHS[arch](feat_dim, hidden=hidden, num_layers=num_layers,
+                       num_classes=num_classes, dropout=dropout)

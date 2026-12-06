@@ -1,0 +1,20 @@
+{
+  "model": "final_runs/after_1205/final.pkl",
+  "sha256": "c83ba9394def3f5c72f130d69122f3c6751f6e7a54c5274321cb9738a3907d54",
+  "label": "SupCon · 混合集成 0.2/0.2/0.3 · 錄製批次 5 折 · 30 輪 · seeds [0, 10, 20]",
+  "members": [
+    {
+      "dropout": 0.2,
+      "seed": 0
+    },
+    {
+      "dropout": 0.2,
+      "seed": 10
+    },
+    {
+      "dropout": 0.3,
+      "seed": 20
+    }
+  ],
+  "confidence_threshold": 0.34036096930503845
+}

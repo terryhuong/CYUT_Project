@@ -254,17 +254,24 @@ def _geo_jitter(seq, rng):
     return seq
 
 
-def augment_sequence(seq, rng):
+def augment_sequence(seq, rng, *, hand_dropout=True, noise_std=0.008,
+                     rotation_max_rad=0.20):
     """訓練用資料增強：手形擾動 + 時間伸縮 + 平面旋轉 + 微抖動 + 隨機掉手。
 
     所有增強都在 raw 特徵上做，之後再 normalize_sequence。
     輸入若為 162 / 170 維（舊資料）只取前 126 維。
     """
+    if not isinstance(hand_dropout, (bool, np.bool_)):
+        raise ValueError("hand_dropout 必須為布林值")
+    if not np.isfinite(noise_std) or noise_std < 0:
+        raise ValueError("noise_std 必須為有限非負數")
+    if not np.isfinite(rotation_max_rad) or not 0 <= rotation_max_rad <= np.pi:
+        raise ValueError("rotation_max_rad 必須介於 0 和 pi")
     seq = _time_warp(_geo_jitter(hands_only(seq), rng), rng)
     T   = len(seq)
 
     # 平面旋轉（模擬攝影機些微傾斜）
-    ang  = rng.uniform(-0.20, 0.20)            # 約 ±11 度
+    ang  = rng.uniform(-rotation_max_rad, rotation_max_rad)
     c, s = np.cos(ang), np.sin(ang)
     hands = seq.reshape(T, 2, 21, 3)
     hx = hands[..., 0] * c - hands[..., 1] * s
@@ -273,7 +280,7 @@ def augment_sequence(seq, rng):
     seq = hands.reshape(T, HANDS_DIM)
 
     # 高斯抖動，只加在有偵測到的手（避免把空手攪成雜訊）
-    noise = rng.normal(0, 0.008, seq.shape).astype(np.float32)
+    noise = rng.normal(0, noise_std, seq.shape).astype(np.float32)
     for off in (0, HAND_DIM):
         present = (np.abs(seq[:, off:off + HAND_DIM]).sum(1, keepdims=True) > 1e-6)
         seq[:, off:off + HAND_DIM] += noise[:, off:off + HAND_DIM] * present
@@ -283,6 +290,8 @@ def augment_sequence(seq, rng):
         k    = int(rng.integers(0, 2))
         span = int(T * rng.uniform(0.2, 0.6))
         start = int(rng.integers(0, max(1, T - span + 1)))
-        seq[start:start + span, _hand_slice(k)] = 0.0
+        # 關閉時仍抽取相同亂數，讓成對實驗後續增強的亂數順序一致。
+        if hand_dropout:
+            seq[start:start + span, _hand_slice(k)] = 0.0
 
     return seq.astype(np.float32)

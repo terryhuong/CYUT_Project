@@ -1,0 +1,44 @@
+{
+  "values": [
+    0.2,
+    0.3
+  ],
+  "seeds": [
+    0,
+    10,
+    20
+  ],
+  "training": {
+    "epochs": 30,
+    "folds": 3,
+    "cv_mode": "signer",
+    "batch_size": 32,
+    "train_views": 2,
+    "contrastive_weight": 0.1,
+    "contrastive_temperature": 0.1,
+    "arch": "convlstm",
+    "no_velocity": false,
+    "min_samples": 0
+  },
+  "context": {
+    "dataset_sha256": "4119d98231c1f436d76b53d0b4ee4af0c0d970ba75eb84b0dffdd795b3b565ec",
+    "code_sha256": {
+      "21.train_model.py": "3851dfcca7dee107e7bee2ad6699c137916334fc683d49af983029d8db2d1afa",
+      "src/model.py": "a562ed5c22b0daabdf24ea25752e4f2d2425062d9debf24a68b4556e1102af74",
+      "src/trainer.py": "07db9aeb2c0c8559e412062911f26485d877ff63ee22344540f876dcbc0b3e5f",
+      "src/features.py": "156f92176e45038416560ecd5cbb43cd5bb408e5f4ac4115da6d0cbb8c87b6df",
+      "src/contrastive.py": "6685eb1843933281428e1da7f0d88dacfbacd761e17f3e8499d95e8cf8b9b32c",
+      "src/experiment.py": "051bd62e3a1a693b35a25038e1f337d75d72e9295470cfda3746fde96c5567d0",
+      "src/dataset.py": "1464c941b035b07a1df4c30bcc97c14e725e55f9dc959de3c1e760c27f77989d",
+      "23.search_dropout.py": "97b8f8aaf604959295d2b0d2beb08220a7f93140effe55439e2cb420f44b1664",
+      "src/dropout_search.py": "869182fc0ed8613bc4f9bf7f0d025f2472865f91d4a06d9644f332fdaf230c46"
+    },
+    "environment": {
+      "python": "3.11.16",
+      "numpy": "1.26.4",
+      "torch": "2.15.0+cu132",
+      "scikit-learn": "1.9.1",
+      "device": "cuda"
+    }
+  }
+}

@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src.features import (extract_two_hands, to_model_input, FEAT_DIM,
                           clean_hand_tracks, hand_motion, MOTION_THRESH,
                           MP_HANDS_KWARGS)
-from src.model import build_model
+from src.deployment import networks
 from src.runtime_model import MODEL_PATH, MODEL_LABEL
 
 mp_hands = mp.solutions.hands
@@ -63,15 +63,7 @@ try:
         print(f"[警告] 這個模型用了臉部／位置特徵（輸入 {_in_dim} 維），目前已不支援，"
               f"請重新執行 21.train_model.py 再啟動。")
     else:
-        _nets = []
-        for st in _payload.get("model_states") or [_payload["model_state"]]:
-            _net = build_model(_arch, _in_dim, len(_classes),
-                               hidden=_payload.get("hidden", 128),
-                               num_layers=_payload.get("num_layers", 2))
-            _net.load_state_dict(st)
-            _net.to(_device)
-            _net.eval()
-            _nets.append(_net)
+        _nets = networks(_payload, _device)
         _model = _nets
         print(f"[模型] 載入成功  {_arch} × {len(_nets)}  裝置：{_device}  輸入 {_in_dim} 維"
               f"  手部濾波：{'啟用' if _clean_tracks else '停用'}"
@@ -87,7 +79,7 @@ def is_ready() -> bool:
 
 def default_conf() -> float:
     """模型校準過的信心門檻（沒有就用 DEFAULT_CONF）；網頁「恢復預設」用。"""
-    return float(_conf_thr or DEFAULT_CONF)
+    return float(DEFAULT_CONF if _conf_thr is None else _conf_thr)
 
 
 def get_classes() -> list:
@@ -118,7 +110,7 @@ class SignRecognizer:
         self.hands = mp_hands.Hands(**MP_HANDS_KWARGS)
         self.seq_len         = _seq_len
         # 信心門檻：沒指定就用模型校準過的值（見 21.train_model.py），不同詞彙量的模型信心高低差很多
-        self.conf_thresh     = conf_thresh if conf_thresh is not None else (_conf_thr or DEFAULT_CONF)
+        self.conf_thresh     = conf_thresh if conf_thresh is not None else (DEFAULT_CONF if _conf_thr is None else _conf_thr)
         self.confirm_frames  = confirm_frames
         self.cooldown_frames = cooldown_frames
         self.no_hand_clear   = no_hand_clear

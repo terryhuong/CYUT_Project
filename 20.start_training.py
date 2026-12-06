@@ -5,12 +5,12 @@
   1. 檢查 Python 版本
   2. 檢查並安裝缺少的套件（只需 numpy / torch / scikit-learn，不需 mediapipe）
   3. 檢查資料，列出每個詞的樣本數
-  4. 訓練模型並存成 data/model.pkl
+  4. 依 final_config.json 訓練、診斷並啟用整合模型（舊入口加 --legacy）
 
 使用方式（三選一）：
   - 直接雙擊「開始訓練.command」(Mac) 或「開始訓練.bat」(Windows)
   - 終端機執行： python 20.start_training.py
-  - 進階：python 20.start_training.py --quick --yes --epochs 30
+  - 進階：python 20.start_training.py --legacy --quick --yes --epochs 30
 """
 from src.dataset import sample_files
 import argparse
@@ -177,12 +177,11 @@ def check_data():
 
 
 # ── 4. 訓練 ──────────────────────────────────────────────
-def run_training(quick, epochs, folds, out_path=None, cv_mode="signer"):
+def run_training(quick, epochs, folds, out_path=None, cv_mode="session"):
     """交給 21.train_model.py（卷積＋Bi-LSTM、速度特徵、3 個模型集成）；這裡只負責轉參數。"""
     cmd = [sys.executable, str(ROOT / "21.train_model.py"),
            "--epochs", str(epochs), "--folds", str(folds)]
-    if cv_mode != "signer":
-        cmd += ["--cv-mode", cv_mode]
+    cmd += ["--cv-mode", cv_mode]
     if quick:
         cmd.append("--quick")
         print(f"\n快速模式：跳過交叉驗證，直接用全部資料訓練 {epochs} epoch")
@@ -203,15 +202,26 @@ def run_training(quick, epochs, folds, out_path=None, cv_mode="signer"):
 
 def main():
     ap = argparse.ArgumentParser(description="一鍵訓練手語辨識模型")
+    ap.add_argument("--legacy", action="store_true", help="使用舊的一般訓練入口；預設走 final 整合流程")
     ap.add_argument("--quick", action="store_true", help="快速模式：跳過交叉驗證")
     ap.add_argument("--yes", "-y", action="store_true", help="不詢問，全部使用預設")
     ap.add_argument("--epochs", type=int, default=60, help="訓練輪數（預設 60）")
     ap.add_argument("--folds", type=int, default=5, help="session 模式折數（預設 5）；signer 固定 3 折")
-    ap.add_argument("--cv-mode", choices=("signer", "session"), default="signer",
-                    help="預設 A/B/C 留一人3折；session 使用錄製批次切分")
+    ap.add_argument("--cv-mode", choices=("signer", "session"), default="session",
+                    help="舊入口：session 錄製批次五折；signer 留一人三折")
     ap.add_argument("--out", default=None,
                     help="模型輸出路徑（預設 data/model.pkl；測試時可指定別的路徑）")
     args = ap.parse_args()
+    if not args.legacy:
+        if any(flag in sys.argv[1:] for flag in ("--quick", "--epochs", "--folds", "--cv-mode", "--out")):
+            ap.error("final 參數請改 final_config.json；一般訓練參數請加 --legacy")
+        check_python()
+        check_packages(auto_yes=args.yes)
+        print("Final：三個模型、錄製批次五折、30 輪；完成後產生診斷並啟用。")
+        if ask("開始訓練整合版？", auto_yes=args.yes):
+            result = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "26.train_final.py"), "--train"], cwd=ROOT)
+            pause_exit(result.returncode)
+        return
     if args.cv_mode == "signer":
         args.folds = 3
 

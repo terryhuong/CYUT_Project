@@ -17,6 +17,9 @@
 | `20.start_training.py` | `start_training.py` | 一鍵訓練入口，先檢查環境與資料，再呼叫 21 |
 | `21.train_model.py` | `train_model.py` | 實際執行模型訓練、交叉驗證與實驗結果保存 |
 | `22.compare_experiments.py` | `compare_experiments.py` | 比較 CE 與 SupCon 實驗報告 |
+| `23.search_dropout.py` | 新增 | 固定其他條件自動搜尋Dropout，只跑CV，支援預覽、續跑及多種子彙總 |
+| `24.resume_dropout.py` | 新增 | 核對Dropout完成狀態；在產物完整但子程序非零退出時，有限度自動續跑 |
+| `25.compare_dropout_ensemble.py` | 新增 | 重用六組單模型的逐筆預測，比較五種 Dropout 集成並輸出總表 |
 | `30.test_model.py` | `test_model.py` | 使用 OpenCV 視窗與攝影機測試手語辨識 |
 | `31.web.py` | `web.py` | 啟動手語翻譯網頁 |
 | `32.eval_semantic.py` | `eval_semantic.py` | 評測詞彙轉中文句子的語義修正效果 |
@@ -115,3 +118,18 @@ python -X utf8 -m unittest discover -s tests -t . -v
 ```
 
 一般開翻譯網頁時不會依序執行這些測試，也不需要重新訓練模型。
+
+
+## Final 新增操作入口
+
+| 編號 | 檔案 | 功能 |
+|---|---|---|
+| 11 | 11.diagnose_low_recall.py | 低召回詞與素材診斷 |
+| 23 | 23.search_dropout.py | 自動搜尋 Dropout |
+| 24 | 24.resume_dropout.py | 核對並恢復搜尋 |
+| 25 | 25.compare_dropout_ensemble.py | 比較五種集成並匯出混合 OOF |
+| 26 | 26.train_final.py | 五折、完整重訓、診斷與啟用 |
+| 27 | 27.compare_confidence.py | 分析信心門檻 |
+| 28 | 28.compare_augmentation.py | handdrop、noise、rotation 成對比較 |
+
+完整指令見 [Final整合操作.md](Final整合操作.md)。

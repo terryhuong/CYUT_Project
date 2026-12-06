@@ -8,3 +8,15 @@
 *.npy     binary
 *.pkl     binary
 *.task    binary
+
+# Preserve the exact bytes used by the shipped model source fingerprints.
+21.train_model.py -text
+src/model.py -text
+src/trainer.py -text
+src/features.py -text
+src/contrastive.py -text
+src/experiment.py -text
+src/dataset.py -text
+23.search_dropout.py -text
+src/dropout_search.py -text
+*.npz     binary

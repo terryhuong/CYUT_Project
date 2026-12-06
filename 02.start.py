@@ -272,25 +272,14 @@ def do_train():
     total = sum(counts.values())
     title("訓練模型")
     print(f"將用 {total} 筆資料、{len(counts)} 個詞來訓練。")
-    print("\n選擇模式：")
-    print("  1. 完整訓練（含交叉驗證，會算出準確率，比較久）")
-    print("  2. 快速訓練（跳過驗證，只求把模型練出來）")
-    try:
-        mode = input("\n請選擇 [1]：").strip() or "1"
-    except (EOFError, KeyboardInterrupt):
+    print("整合版：30 輪、錄製批次五折、Dropout 0.2／0.2／0.3，完成後啟用網頁模型。")
+    if not ask_yes("開始訓練整合版？"):
         return
-
-    if mode == "2":
-        print("\n開始快速訓練...\n")
-        rc = subprocess.call([sys.executable, "21.train_model.py", "--quick"])
-    else:
-        print("\n開始完整訓練，請耐心等待（有 GPU 約 15 分鐘，純 CPU 可能 1 小時以上）...\n")
-        rc = subprocess.call([sys.executable, "21.train_model.py"])
-
+    rc = subprocess.call([sys.executable, "26.train_final.py", "--train"])
     if rc == 0:
-        print("\n✅ 訓練完成，模型存在 data/model.pkl")
+        print("\n✅ 整合訓練完成並啟用，請重新啟動翻譯網頁。")
     else:
-        print("\n❌ 訓練沒有正常完成，請把上面的錯誤訊息傳給組長。")
+        print("\n❌ 未完成整合啟用，請查看上面的錯誤訊息。")
 
 
 def do_test():

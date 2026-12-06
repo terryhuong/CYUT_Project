@@ -14,6 +14,7 @@
 """
 import argparse
 import math
+import time
 import multiprocessing
 from concurrent.futures import ProcessPoolExecutor
 import os, sys, pickle
@@ -34,11 +35,14 @@ ENSEMBLE = 3    # 集成的模型數：各自換種子訓練，推理時機率�
 
 
 def main():
+    started = time.perf_counter()
     ap = argparse.ArgumentParser(description="訓練手語辨識模型")
     ap.add_argument("--quick", action="store_true", help="跳過交叉驗證（不會有準確率數字）")
+    ap.add_argument("--cv-only", action="store_true", help="只執行交叉驗證與報告，不做全資料重訓或輸出 pkl")
+    ap.add_argument("--dropout", type=float, default=0.3, help="共用 Dropout 機率，0 <= p < 1（預設 0.3）")
     ap.add_argument("--epochs", type=int, default=EPOCHS, help=f"訓練輪數（預設 {EPOCHS}）")
     ap.add_argument("--folds", type=int, default=N_FOLDS, help=f"session 模式折數（預設 {N_FOLDS}）；signer 固定 3 折")
-    ap.add_argument("--cv-mode", choices=("signer", "session"), default="signer",
+    ap.add_argument("--cv-mode", choices=("signer", "session"), default="session",
                     help="signer：A/B/C 留一人驗證（固定3折）；session：原錄製批次交叉驗證")
     ap.add_argument("--check-only", action="store_true", help="只載入資料與檢查切分，不訓練或輸出模型")
     ap.add_argument("--min-samples", type=int, default=0, help="樣本數不足的詞直接跳過")
@@ -55,8 +59,37 @@ def main():
     ap.add_argument("--contrastive-temperature", type=float, default=0.1, help="SupCon 溫度，必須大於 0")
     ap.add_argument("--cv-checkpoint", choices=("best", "last"), default=None,
                     help="best 用驗證折挑輪數；比較實驗建議兩組都用 last（固定末輪）")
+    ap.add_argument("--hand-dropout", action=argparse.BooleanOptionalAction, default=True,
+                    help="保留 20% 隨機掉手；--no-hand-dropout 可關閉")
+    ap.add_argument("--noise-std", type=float, default=0.008)
+    ap.add_argument("--rotation-max-rad", type=float, default=0.20,
+                    help="整段旋轉弧度；手形局部旋轉仍沿用原設定")
+    ap.add_argument("--member-dropouts", nargs="+", type=float,
+                    help="每個集成成員的 Dropout，例如 0.2 0.2 0.3")
+    ap.add_argument("--member-seeds", nargs="+", type=int,
+                    help="每個集成成員的種子，例如 0 10 20")
+    ap.add_argument("--sequential", action="store_true", help="依序訓練成員，降低 GPU 記憶體需求")
     args = ap.parse_args()
-    args.cv_checkpoint = args.cv_checkpoint or ("last" if args.cv_mode == "signer" else "best")
+    if (not math.isfinite(args.noise_std) or args.noise_std < 0
+            or not math.isfinite(args.rotation_max_rad) or not 0 <= args.rotation_max_rad <= math.pi):
+        ap.error("noise-std 必須非負；rotation-max-rad 必須介於 0 和 pi，皆須為有限值")
+    member_dropouts = args.member_dropouts or [args.dropout] * args.ensemble
+    member_seeds = args.member_seeds or list(range(args.seed, args.seed + args.ensemble))
+    if (len(member_dropouts) != args.ensemble or len(member_seeds) != args.ensemble
+            or any(not math.isfinite(p) or not 0 <= p < 1 for p in member_dropouts)
+            or any(seed < 0 for seed in member_seeds)
+            or len(set(zip(member_dropouts, member_seeds))) != args.ensemble):
+        ap.error("member-dropouts/member-seeds 數量須等於 ensemble；參數須有效且成員不能重複")
+    if not math.isfinite(args.dropout) or not 0 <= args.dropout < 1:
+        ap.error("dropout 必須為有限數值且 0 <= p < 1")
+    if args.cv_only and args.quick:
+        ap.error("--cv-only 不能與 --quick 同時使用")
+    if args.cv_only and Path(args.out).resolve() == Path("data/model.pkl").resolve():
+        ap.error("--cv-only 請用 --out 指定獨立實驗路徑")
+    from src.runtime_model import MODEL_PATH
+    if Path(args.out).resolve() == MODEL_PATH.resolve():
+        ap.error("不能覆寫網頁固定使用的模型，請另存實驗路徑")
+    args.cv_checkpoint = args.cv_checkpoint or "last"
     if args.cv_mode == "signer":
         if args.cv_checkpoint != "last":
             ap.error("留一人驗證需要 --cv-checkpoint last，不能用保留者挑選輪數")
@@ -102,11 +135,16 @@ def main():
         "cv_mode": args.cv_mode,
         "fold_groups": {str(k): sorted(set(groups[va])) for k, (_, va) in enumerate(splits, 1)}
                        if args.cv_mode == "signer" else {},
-        "ensemble": N_ENS, "seeds": list(range(args.seed, args.seed + N_ENS)),
+        "ensemble": N_ENS, "seeds": member_seeds,
         "batch_size": args.batch_size, "train_views": args.train_views,
         "cv_checkpoint": args.cv_checkpoint, "lr": trainer.LR,
         "weight_decay": 1e-4, "label_smoothing": trainer.LABEL_SMOOTH,
+        "dropout": args.dropout if args.member_dropouts is None else None, "cv_only": args.cv_only,
+        "hand_dropout": args.hand_dropout, "noise_std": args.noise_std,
+        "rotation_max_rad": args.rotation_max_rad,
     }
+    if args.member_dropouts is not None:
+        protocol["member_dropouts"] = member_dropouts
     method = {"contrastive_weight": args.contrastive_weight,
               "contrastive_temperature": args.contrastive_temperature}
 
@@ -119,31 +157,39 @@ def main():
     single    = [classes[c] for c in range(N_CLASS) if not evaluable[c]]
     FEAT_DESC = "雙手座標＋速度" if USE_VEL else "雙手座標"
 
-    n_param = sum(p.numel() for p in build_model(args.arch, IN_DIM, N_CLASS).parameters())
+    n_param = sum(p.numel() for p in build_model(args.arch, IN_DIM, N_CLASS, dropout=args.dropout).parameters())
     print(f"\n[模型] {args.arch} × {N_ENS}  每個參數量：{n_param:,}"
           f"  輸入 {IN_DIM} 維（{FEAT_DESC}）")
     print(f"[訓練設定] 每筆 {args.train_views} 個增強視圖；CE + {args.contrastive_weight:g} × SupCon"
           f"；溫度 {args.contrastive_temperature:g}；CV checkpoint={args.cv_checkpoint}")
+    print(f"[Dropout] {member_dropouts}；種子 {member_seeds}；{'僅交叉驗證' if args.cv_only else '含全資料重訓'}")
+
+    print(f"[增強] 掉手={args.hand_dropout}；noise={args.noise_std:g}；整段旋轉=±{args.rotation_max_rad:g} rad")
 
     # ── 訓練：集成的每個模型各做「交叉驗證＋全資料最終模型」，多個模型平行跑 ──
     jobs = [dict(X=X, y=y, groups=groups, n_class=N_CLASS, arch=args.arch, in_dim=IN_DIM,
-                 use_velocity=USE_VEL, epochs=args.epochs, folds=args.folds, seed=args.seed + m,
+                 use_velocity=USE_VEL, epochs=args.epochs, folds=args.folds, seed=member_seeds[m],
                  do_cv=not args.quick, train_views=args.train_views,
                  contrastive_weight=args.contrastive_weight,
                  contrastive_temperature=args.contrastive_temperature,
                  cv_checkpoint=args.cv_checkpoint, batch_size=args.batch_size) for m in range(N_ENS)]
-    for job in jobs:
+    for m, job in enumerate(jobs):
         job["cv_mode"] = split_mode
+        job["dropout"] = member_dropouts[m]
+        job["hand_dropout"] = args.hand_dropout
+        job["noise_std"] = args.noise_std
+        job["rotation_max_rad"] = args.rotation_max_rad
+        job["cv_only"] = args.cv_only
     print(f"\n[訓練] {N_ENS} 個模型{'平行' if N_ENS > 1 else ''}訓練"
           + ("" if args.quick else f"，各做 {args.folds}-fold 交叉驗證（{args.cv_mode}）"
-                                   "後再用全部資料訓練"))
-    if N_ENS > 1:
+                                   + ("，不做全資料重訓" if args.cv_only else "後再用全部資料訓練")))
+    if N_ENS > 1 and not args.sequential:
         ctx = multiprocessing.get_context("spawn")
         with ProcessPoolExecutor(max_workers=N_ENS, mp_context=ctx) as ex:
             results = list(ex.map(trainer.ensemble_member, jobs))
     else:
-        results = [trainer.ensemble_member(jobs[0])]
-    final_states = [r["state"] for r in results]
+        results = [trainer.ensemble_member(job) for job in jobs]
+    final_states = [] if args.cv_only else [r["state"] for r in results]
     if not args.quick:
         for result in results[1:]:
             for key in ("true", "fold", "indices"):
@@ -179,6 +225,8 @@ def main():
                    f"模型 {args.arch} × {N_ENS}（機率平均）",
                    f"損失：CE + {args.contrastive_weight:g} × SupCon；每筆 {args.train_views} 個視圖；"
                    f"CV checkpoint={args.cv_checkpoint}；種子 {protocol['seeds']}",
+                   f"Dropout：{member_dropouts}；僅交叉驗證：{args.cv_only}；"
+                   f"掉手={args.hand_dropout}；noise={args.noise_std:g}；rotation=±{args.rotation_max_rad:g} rad",
                    f"{args.folds}-fold 交叉驗證準確率：{cv_mean:.1%} ± {cv_std:.1%}"
                    f"（各折 {' '.join(f'{a:.0%}' for a in fold_accs)}）",
                    f"排除 {len(single)} 個只有 1 個錄製組、無法評估的詞後：{acc_eval:.1%}（{int(keep.sum())} 筆）",
@@ -203,6 +251,15 @@ def main():
             {"numpy": np.__version__, "torch": version("torch"),
              "scikit-learn": version("scikit-learn"), "device": str(trainer.DEVICE)})
         print(f"[實驗產物] {summary_path}、{predictions_path}")
+        import json
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        summary["elapsed_seconds"] = time.perf_counter() - started
+        summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if args.cv_only:
+        report_path = Path(args.out).with_name(Path(args.out).stem + "_report.txt")
+        report_path.write_text("\n".join(report) + "\n", encoding="utf-8")
+        print(f"[完成] 僅交叉驗證，報告：{report_path}；未訓練全資料模型、未輸出 pkl。")
+        return
 
     # ── 用全部資料訓練最終模型並儲存 ──────────────
 
@@ -224,6 +281,10 @@ def main():
         "clean_tracks": CLEAN_TRACKS,
         "hidden":      128,
         "num_layers":  2,
+        "dropout": member_dropouts[0],
+        "members": [{"dropout": p, "seed": seed} for p, seed in zip(member_dropouts, member_seeds)],
+        "augmentation": {"hand_dropout": args.hand_dropout, "noise_std": args.noise_std,
+                         "rotation_max_rad": args.rotation_max_rad},
         "cv_acc_mean": cv_mean,
         "cv_acc_std":  cv_std,
         "cv_acc_evaluable": acc_eval,     # 排除單一錄製組的詞之後的準確率

@@ -20,7 +20,7 @@ from sklearn.metrics import classification_report, confusion_matrix
 from src.vocab import get_all_labels
 from src.model import build_model
 from src.contrastive import supervised_contrastive_loss
-from src.dataset import sample_files
+from src.dataset import sample_files, recording_group
 from src.features import (augment_sequence, hands_only, to_model_input,
                           clean_hand_tracks, hand_motion, class_motion_thresholds,
                           VALID_DIMS)
@@ -99,15 +99,8 @@ def load_dataset(min_samples=0, clean_tracks=None, group_by="session"):
                 if len(relative.parts) != 2 or relative.parts[0] not in ("A", "B", "C"):
                     raise ValueError(f"跨組驗證需要素材放在 詞/A、B、C 中：{f}")
                 groups.append(relative.parts[0])
-            elif m:
-                groups.append(f"{label}#{m.group(1)}")
             else:
-                try:
-                    blk = int(f.stem) // LEGACY_BLOCK
-                    groups.append(f"{label}#legacy{blk}")
-                except ValueError:
-                    # 分類前後使用相同識別，避免 corrected_* 搬移後改變切分。
-                    groups.append(f"legacy#{Path(DATA_DIR) / label / f.name}")
+                groups.append(recording_group(label, f, DATA_DIR))
 
     if missing:
         # 詞彙表有 200 個詞，未收集的通常很多；只印摘要避免洗版
@@ -160,7 +153,8 @@ def motion_thresholds(classes):
 # ── Dataset ───────────────────────────────────
 class GestureDataset(Dataset):
     """X 保持 raw；訓練時即時增強，所有資料餵模型前才做尺度正規化。"""
-    def __init__(self, X, y, augment=False, seed=0, use_velocity=False, views=1):
+    def __init__(self, X, y, augment=False, seed=0, use_velocity=False, views=1,
+                 hand_dropout=True, noise_std=0.008, rotation_max_rad=0.20):
         if views not in (1, 2) or (views > 1 and not augment):
             raise ValueError("views 只能為 1 或 2，雙視圖只用於訓練增強")
         self.X = X
@@ -169,6 +163,8 @@ class GestureDataset(Dataset):
         self.use_velocity = use_velocity
         self.rng = np.random.default_rng(seed)
         self.views = views
+        self.augmentation = dict(hand_dropout=hand_dropout, noise_std=noise_std,
+                                 rotation_max_rad=rotation_max_rad)
 
     def __len__(self):
         return len(self.X)
@@ -178,7 +174,7 @@ class GestureDataset(Dataset):
         for _ in range(self.views):
             seq = self.X[i]
             if self.augment:
-                seq = augment_sequence(seq, self.rng)
+                seq = augment_sequence(seq, self.rng, **self.augmentation)
             seqs.append(to_model_input(seq, self.use_velocity))
         value = seqs[0] if self.views == 1 else np.stack(seqs)
         return (torch.tensor(value, dtype=torch.float32),
@@ -309,7 +305,7 @@ def calibrate_conf_thresh(proba, y_true, target=CONF_TARGET_PRECISION, floor=CON
     return thr, float(m.mean()), float(ok[m].mean()) if m.any() else 0.0
 
 
-def validation_splits(X, y, groups, n_folds=5, cv_mode="session"):
+def validation_splits(X, y, groups, n_folds=5, cv_mode="session", hand_dropout=True, noise_std=0.008, rotation_max_rad=0.20):
     """Build and validate the complete split plan before training."""
     if cv_mode == "session":
         if len(set(groups)) < n_folds:
@@ -335,7 +331,7 @@ def cross_validate(model_factory, X, y, groups, n_class,
                    return_proba=False, use_velocity=False, seed=0, train_views=1,
                    contrastive_weight=0.0, contrastive_temperature=0.1,
                    cv_checkpoint="best", batch_size=BATCH, return_indices=False,
-                   cv_mode="session"):
+                   cv_mode="session", hand_dropout=True, noise_std=0.008, rotation_max_rad=0.20):
     """StratifiedGroupKFold 交叉驗證；回傳 (fold_accs, agg_true, agg_pred)，
     return_proba=True 時多回傳每筆驗證資料的預測機率（給信心門檻校準）與所屬折號。
 
@@ -356,7 +352,8 @@ def cross_validate(model_factory, X, y, groups, n_class,
               f"驗證 {len(va_idx)} 筆（{held_out}）", flush=True)
         torch.manual_seed(seed * 100 + k)
         tr = DataLoader(GestureDataset(X[tr_idx], y[tr_idx], augment=True, seed=seed * 100 + k,
-                                       use_velocity=use_velocity, views=train_views),
+                                       use_velocity=use_velocity, views=train_views, hand_dropout=hand_dropout,
+                                       noise_std=noise_std, rotation_max_rad=rotation_max_rad),
                         batch_size=batch_size, shuffle=True,
                         generator=torch.Generator().manual_seed(seed * 100 + k))
         va = DataLoader(GestureDataset(X[va_idx], y[va_idx], augment=False,
@@ -385,11 +382,13 @@ def cross_validate(model_factory, X, y, groups, n_class,
 
 def train_full(model_factory, X, y, n_class, epochs=EPOCHS, log_prefix="[final] ",
                use_velocity=False, seed=0, train_views=1, contrastive_weight=0.0,
-               contrastive_temperature=0.1, batch_size=BATCH):
+               contrastive_temperature=0.1, batch_size=BATCH, hand_dropout=True,
+               noise_std=0.008, rotation_max_rad=0.20):
     """用全部資料訓練最終模型，回傳 state_dict（cpu）。"""
     torch.manual_seed(seed)
     loader = DataLoader(GestureDataset(X, y, augment=True, seed=seed, use_velocity=use_velocity,
-                                      views=train_views),
+                                      views=train_views, hand_dropout=hand_dropout,
+                                      noise_std=noise_std, rotation_max_rad=rotation_max_rad),
                         batch_size=batch_size, shuffle=True,
                         generator=torch.Generator().manual_seed(seed))
     model = model_factory()
@@ -434,11 +433,13 @@ def ensemble_member(job):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(line_buffering=True)
     j = job
-    factory =lambda: build_model(j["arch"], j["in_dim"], j["n_class"]).to(DEVICE)
+    factory =lambda: build_model(j["arch"], j["in_dim"], j["n_class"],
+                                dropout=j.get("dropout", 0.3)).to(DEVICE)
     tag = f"[模型 {j['seed'] + 1}] "
     out = {}
     options = {key: j[key] for key in ("train_views", "contrastive_weight",
-                "contrastive_temperature", "cv_checkpoint", "batch_size", "cv_mode") if key in j}
+                "contrastive_temperature", "cv_checkpoint", "batch_size", "cv_mode",
+                "hand_dropout", "noise_std", "rotation_max_rad") if key in j}
     if j["do_cv"]:
         _, t, _, pr, fold, indices = cross_validate(
             factory, j["X"], j["y"], j["groups"], j["n_class"], n_folds=j["folds"],
@@ -447,8 +448,9 @@ def ensemble_member(job):
         out.update(proba=pr, true=np.asarray(t), fold=fold, indices=indices)
     options.pop("cv_checkpoint", None)
     options.pop("cv_mode", None)
-    out["state"] = train_full(factory, j["X"], j["y"], j["n_class"], epochs=j["epochs"],
-                              use_velocity=j["use_velocity"], seed=j["seed"],
-                              log_prefix=f"{tag}[final] ", **options)
+    if not j.get("cv_only", False):
+        out["state"] = train_full(factory, j["X"], j["y"], j["n_class"], epochs=j["epochs"],
+                                  use_velocity=j["use_velocity"], seed=j["seed"],
+                                  log_prefix=f"{tag}[final] ", **options)
     print(f"{tag}完成", flush=True)
     return out
